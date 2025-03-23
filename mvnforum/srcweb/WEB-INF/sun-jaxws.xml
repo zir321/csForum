@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<endpoints xmlns="http://java.sun.com/xml/ns/jax-ws/ri/runtime" version="2.0">
+  <endpoint name="HelloWs" implementation="com.mvnforum.ws.HelloWs" url-pattern="/HelloWs" />
+  <endpoint name="MemberWs" implementation="com.mvnforum.ws.MemberWs" url-pattern="/MemberWs" />
+  <endpoint name="CategoryWs" implementation="com.mvnforum.ws.CategoryWs" url-pattern="/CategoryWs" />
+  <endpoint name="ForumWs" implementation="com.mvnforum.ws.ForumWs" url-pattern="/ForumWs" />
+  <endpoint name="ThreadWs" implementation="com.mvnforum.ws.ThreadWs" url-pattern="/ThreadWs" />
+  <endpoint name="PostWs" implementation="com.mvnforum.ws.PostWs" url-pattern="/PostWs" />
+</endpoints>

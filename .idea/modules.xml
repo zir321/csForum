@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/mvnforum/i18n/I18n.iml" filepath="$PROJECT_DIR$/mvnforum/i18n/I18n.iml" />
+      <module fileurl="file://$PROJECT_DIR$/mvnforum/mvnforum.iml" filepath="$PROJECT_DIR$/mvnforum/mvnforum.iml" />
+      <module fileurl="file://$PROJECT_DIR$/myvietnam/myvietnam.iml" filepath="$PROJECT_DIR$/myvietnam/myvietnam.iml" />
+    </modules>
+  </component>
+</project>

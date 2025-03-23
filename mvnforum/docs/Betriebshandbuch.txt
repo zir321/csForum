@@ -1,0 +1,61 @@
+Betrieb des csforum Rel. 1.1
+
+
+1. Server Voraussetzungen
+==========================
+
+1.1 Betriebssysteme
+
+Folgende Betriebssystem können für den Betrieb des csForum verwendet werden:
+
+* Windows 2000
+* Linux
+* Sun Os
+* Windows XP
+
+1.2 Server Software
+
+Folgende Systemsoftware sollte für den Betrieb des csForum verwendet werden:
+
+* mindestens Tomcat Webserver Version jakarta-tomcat-5.0.25.zip
+* mindestens Mysql DatenBank Version mysql-4.0.18-win.zip oder Oracle9i Datenbank
+
+1.3 Server Hardware
+
+Folgende Hardware muss für den Betrieb des csForum verwendet werden:
+
+* mindestens Pentium 4, 2 MHZ, oder Vergleichbare AMD Prozessoren
+* >= 512 MB Ram Speicher
+* >= 60 MB Hardisk Platz für Tomcat und csForum ohne Attachments
+* >= 80 MB Hardisk Platz für Mysql Datenbank.
+* entsprechend Hardisk Platz (>= 1 GB) für die zu erwartenden Attachments
+
+
+1. Client Voraussetzungen
+==========================
+
+1.1 Betriebsysteme
+
+Folgende Betriebssystem können für die Benutzung des csForum verwendet werden:
+
+* Windows 2000
+* Windows XP
+
+1.1 Applicationsoftware
+
+Folgende Applikation Software sollte für die Benutzung des csForum verwendet werden:
+
+* mindestens Microsoft Internet Explorer Version 6.0
+* mindestens Microsoft Office 2000
+
+1.1 Einstellung des Microsoft Internet Explorer Version 6.0
+
+Um die direkte Bearbeitung von Officedateien über Webanbindungen mit ActiveX zu ermöglichen, 
+muss folgende Einstellung im Microsoft Internet Explorer erfolgen:
+
+* Unter Menu Extras -> Internetoptionen -> Register Sicherheit für das Lokale Intranet oder
+  das Internet "Stufe anpassen" auswählen.
+* Unter "ActiveX-Steuerelemente initialisieren und ausführen,.." den Radiobutton "Aktivieren" auswählen.
+
+
+

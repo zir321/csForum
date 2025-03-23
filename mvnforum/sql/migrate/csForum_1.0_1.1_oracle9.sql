@@ -1,0 +1,77 @@
+-- $Header: C:/home/cvsrepository/kb/csforum-1.0.0-rc3-src/mvnforum/sql/migrate/csForum_1.0_1.1_oracle9.sql,v 1.3 2004/09/20 13:30:49 Ziska Exp $
+-- $Author: Ziska $
+-- $Revision: 1.3 $
+-- $Date: 2004/09/20 13:30:49 $
+--
+-- This script is used to migrate csForum from V1.0 to V1.1
+--
+-- Database: Oracle 9i
+
+
+
+ALTER TABLE MVNFORUMPOST 
+ ADD (
+  FORMFIELDS VARCHAR2 (1024)
+ )
+/
+
+ALTER TABLE MVNFORUMPOST
+ ADD (
+  REFERENCEPOSTID NUMBER (*, 0)
+ )
+/
+commit;
+
+UPDATE MVNFORUMPOST
+SET REFERENCEPOSTID = 0
+/
+commit;
+
+ALTER TABLE MVNFORUMPOST
+ MODIFY (
+  REFERENCEPOSTID NOT NULL
+
+ )
+/
+commit;
+
+ALTER TABLE MVNFORUMFORUM
+ ADD (
+  FORUMFORM NUMBER (*, 0)
+ )
+/
+commit;
+
+UPDATE MVNFORUMFORUM
+SET FORUMFORM = 0
+/
+commit;
+
+ALTER TABLE MVNFORUMFORUM
+ MODIFY (
+  FORUMFORM NOT NULL
+
+ )
+/
+commit;
+
+ALTER TABLE MVNFORUMTHREAD
+ ADD (
+  REFERENCETHREADID NUMBER (*, 0)
+ )
+/
+commit;
+
+UPDATE MVNFORUMTHREAD
+SET REFERENCETHREADID = 0
+/
+commit;
+
+ALTER TABLE MVNFORUMTHREAD
+ MODIFY (
+  REFERENCETHREADID NOT NULL
+
+ )
+/
+commit;
+

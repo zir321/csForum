@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="src" path="tool"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/activation.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/ant.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/commons-beanutils.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/commons-codec-1.1.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/commons-collections.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/commons-digester.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/commons-lang-2.0.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/commons-logging.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/dom4j-1.4.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/freemarker.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/jakarta-regexp-1.2.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/jcaptcha-core-1.0-beta2.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/jdbc2_0-stdext.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/jndi.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/log4j-1.2.8.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/lucene-1.3-final.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/mail.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/ojdbc14.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/pager-taglib.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/servlet.jar"/>
+	<classpathentry kind="lib" path="/mvnforum/lib/struts.jar"/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>

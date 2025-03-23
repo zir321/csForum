@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<baseElement>
+    <adminmoduleconfig>
+<!--
+ Default url pattern for admin, you dont have to change anything here
+ Note: make change to this property is for advanced users only ( if you
+ change this value, you MUST change the value in file web.xml
+-->
+        <url_pattern>/mvnforumadmin</url_pattern>
+    </adminmoduleconfig>
+    <usermoduleconfig>
+        <url_pattern>/mvnforum</url_pattern>
+    </usermoduleconfig>
+    <mvnforumconfig>
+<!--
+ NOTE: MVNFORUM_HOME is a folder that cannot be accessed from the web,
+       you could create a folder mvnForumHome in your WEB-INF and
+       set MVNFORUM_HOME to point to this folder. Please note that the
+       example is for the Windows system, for the *nux system, it look like this:
+       MVNFORUM_HOME   = /home/tomcat/mvnForumHome
+-->
+        <mvnforum_home>c:/Program Files/Apache Software Foundation/Tomcat 7.0/webapps/meforum/WEB-INF/csForumHome</mvnforum_home>
+        <webdav_workdir>c:/Program Files/Apache Software Foundation/Tomcat 7.0/webapps/webdav/meforum/work</webdav_workdir>
+        <webmaster_email>Romano.Ziska@gmx.de</webmaster_email>
+        <logo_url>http://ziska.sytes.net/meforum</logo_url>
+        <supported_locales>en_US;en_UK;de_DE;fr_FR;it_IT</supported_locales>
+<!--
+        <supported_locales>en_UK;vi_VN;ru_RU;zh_CN;zh_TW;es_ES;fr_FR;it_IT;de_DE;da_DK;lv_LV;sr_CS;sr_RS;sl_SI;nl_NL;ar_AE;ko_KR;pt_BR;ja_JP;el_GR;tr_TR</supported_locales>
+-->
+        <default_locale_name>de_DE</default_locale_name>
+<!--
+ NOTE: DEFAULT_GUEST_NAME: set default name of a virtual Guest user.
+       IMPORTANT: It will be overriden with the data from the database, if it exists (for the Guest user).
+-->
+        <default_guest_name>Guest</default_guest_name>
+<!--
+ NOTE: this release supports realm/customized authentication, if you would like to
+       use this feature, then uncomment and set DISABLE_PASSWORDLESS_AUTH = false
+-->
+        <disable_passwordless_auth>true</disable_passwordless_auth>
+        <enable_login_info_in_cookie>true</enable_login_info_in_cookie>
+        <enable_login_info_in_session>true</enable_login_info_in_session>
+        <enable_login_info_in_realm>false</enable_login_info_in_realm>
+        <enable_login_info_in_customization>false</enable_login_info_in_customization>
+        <require_activation>false</require_activation>
+        <enable_login>true</enable_login>
+        <enable_new_member>true</enable_new_member>
+        <enable_new_post>true</enable_new_post>
+        <enable_rss>true</enable_rss>
+        <enable_watch>true</enable_watch>
+        <enable_attachment>true</enable_attachment>
+        <enable_avatar>false</enable_avatar>
+        <enable_emoticon>false</enable_emoticon>
+        <enable_password>false</enable_password>
+        <enable_formsearch>true</enable_formsearch>
+        <enable_moderation>true</enable_moderation>
+        <enable_captcha>true</enable_captcha>
+        <!-- if equals false, then use RC2-style index page-->
+        <enable_new_index_page>true</enable_new_index_page> 
+<!--
+ Set the default watch option:
+ 1 : live watch
+ 2 : hourly watch
+ 0 or 3 : daily watch
+ 4 : weekly watch
+-->
+        <default_watch_option>2</default_watch_option>
+<!--
+ Set the default moderation option:
+ 0 or 1 : no moderation
+ 2 : thread and post moderation
+ 3 : thread only moderation
+ 4 : post only moderation
+-->
+        <default_moderation_option>0</default_moderation_option>
+<!--
+ NOTE: MAX_ATTACHMENT_SIZE : set the maximum attachment file size
+       MAX_ATTACHMENT_SIZE = -1  means no limit on the attachment file size
+       You can use suffixes "K" or "KB" to specify the size in kilobytes,
+       "M" or "MB" to specify it in megabytes. Otherwise, the size is in bytes.
+       Example: MAX_ATTACHMENT_SIZE = 1024 : maximum size is 1024 bytes = 1 KB
+       Example: MAX_ATTACHMENT_SIZE = 1KB  : same as previous
+-->
+        <max_attachment_size>2000000000</max_attachment_size>
+<!--
+ NOTE: MAX_FAVORITE_THREAD : set the maximum number of favorite threads that any user can use
+-->
+        <max_favorite_thread>128</max_favorite_thread>
+        <max_edit_days>7</max_edit_days>
+        <max_attach_days>1</max_attach_days>
+        <max_delete_days>1</max_delete_days>
+        <rows_per_page>1000</rows_per_page>
+        <rows_per_rss>1500</rows_per_rss>
+        <hot_topic_threshold>10</hot_topic_threshold>
+<!--
+These 2 below values will prevent flooding per IP per hour
+If set to 0, it means no limit
+Ex: a computer (IP) can register maximum 2 account per hour
+-->
+        <max_posts_per_hour>200</max_posts_per_hour>
+        <max_members_per_hour>20</max_members_per_hour>
+        <max_logins_per_hour>50</max_logins_per_hour>
+<!--
+ NOTE: MAX_IMPORT_SIZE: set the maximum import file size
+       MAX_IMPORT_SIZE = -1  means no limit on the import file size
+       You can use suffixes "K" or "KB" to specify the size in kilobytes,
+       "M" or "MB" to specify it in megabytes. Otherwise, the size is in bytes.
+       Example: MAX_IMPORT_SIZE = 1MB      : maximum size is 1 MB = 1024 KB
+ NOTE: To disable storing backup files on server, set ENABLE_BACKUP_ON_SERVER = false
+       In the current release, this parameter is ignored (always true).
+-->
+        <enable_backup_on_server>true</enable_backup_on_server>
+        <max_import_size>4096000</max_import_size>
+    </mvnforumconfig>
+    <mvnforumfactoryconfig>
+        <member_implementation>com.mvnforum.db.jdbc.MemberDAOImplJDBC</member_implementation>
+        <onlineuser_implementation>com.mvnforum.auth.OnlineUserFactoryImpl</onlineuser_implementation>
+        <authenticator_implementation/>
+        <requestprocessor_implementation>com.mvnforum.RequestProcessorDefault</requestprocessor_implementation>
+    </mvnforumfactoryconfig>
+</baseElement>

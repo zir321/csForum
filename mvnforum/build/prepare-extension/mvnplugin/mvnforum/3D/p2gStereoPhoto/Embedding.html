@@ -1,0 +1,196 @@
+<!DOCTYPE
+    html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd"
+>
+<!--
+// (c)2011 Volker "Bill" Schuelbe - All Rights Reserved
+-->
+<html>
+	<head>
+		<title>
+			&lt;proggies2go&gt;&trade; - 
+			Embedding a p2gStereoStage&trade; App
+		</title>
+		<!--
+		// Set the placement and size of the app here. Regardless of your actual 
+		// styling you should always set display:block as this will prevent ugly 
+		// gaps underneath the application:
+		-->
+		<style type="text/css">
+			.myEmbeddedApp {
+				width            : 500px;
+				height           : 397px;
+				background-color :  grey;
+				display          : block;
+				float            : right;
+				margin-left      :  20px;
+			}
+		</style>
+		<!--
+		// p2gStereoStageLIB.js library with its "built-in" SWFObject MUST be 
+		// loaded. You don't have to use SWFObject for your embedding, but it's 
+		// highly recommended - because it's so darn easy!
+		-->
+		<script
+			src="./app/p2gStereoStageLIB.js"
+			type="text/javascript"
+		></script>
+		<!--
+		// Scripting for SWFObject:
+		-->
+		<script type="text/javascript">
+			//
+			// Do not change this! The apps will not run with older players:
+			//
+			var minFlashPlayerVersion = '10.2.152';
+			//
+			// These parameters will work in many cases. Leave them for now:
+			//
+			var parameters = {
+				menu              :   'false',
+				scale             : 'noScale',
+				allowFullScreen   :    'true',
+				allowScriptAccess :  'always',
+				bgcolor           : '#000000',
+				quality           :    'best',
+				wmode             :  'opaque'
+			};
+			//
+			// The <div> named THE_APP_GOES_HERE in the <body> below will be
+			// replaced by an element width the ID THE_ACTUAL_APP, which will 
+			// apply the same myEmbeddedApp styles as the <div>. Later, you can 
+			// address the app in your scripting as THE_ACTUAL_APP:
+			//
+			var attributes = {
+				id         : 'THE_ACTUAL_APP',
+				name       : 'THE_ACTUAL_APP',
+				styleclass :  'myEmbeddedApp',
+				style      :               ''
+			};
+			//
+			// This determines what is shown in the app, and how. Change the 
+			// object variables to match your media. Please note, other apps in 
+			// the p2gStereoStage[TM] system have different FlashVars objects:
+			//
+			var flashvars = {
+				globalSettingsURL : './app/p2gStereoPhoto.en.xml',
+				imageURL          :       './images/software.jpg',
+				stereoArrangement :                           'X',
+				clickURL          :                            '',
+				clickTarget       :                            '',
+				clickTip          :                            '',
+				uiMode            :                             0,
+				stretch           :                         false
+			};
+			//
+			// Details about embedding with SWFObject
+			// at http://code.google.com/p/swfobject/
+			//
+			swfobject.embedSWF (
+				'./app/p2gStereoPhoto.swf', 
+				'THE_APP_GOES_HERE',
+				'100%', 
+				'100%', 
+				minFlashPlayerVersion, './app/express.swf',
+				flashvars, parameters, attributes
+			);
+		</script>
+	</head>
+	<body>
+		<h2>
+			&lt;proggies2go&gt;&trade; - Embedding a p2gStereoStage&trade; App
+		</h2>
+		<!--
+		// This entire <div> will be COMPLETEY REPLACED with the appropriate app
+		// elements as soon as the swfobject.embedSWF() function executes, i.e.
+		// as soon as this page loads. The <div id="THE_APP_GOES_HERE"> will 
+		// become <object id="THE_ACTUAL_APP">, which means, you can't do this
+		// with table cells! Replacing a <td> with <object> would leave only 
+		// invalid HTML behind. If you must use a table, put a <div> inside the
+		// cell that will take the player.
+		-->
+		<div 
+			id="THE_APP_GOES_HERE"
+			class="myEmbeddedApp"
+		>
+			<!--
+			// This alternative content is NEVER SHOWN, unless JavaScript is
+			// turned off, or there is no (or an outdated) Flash plugin on the
+			// user's system:
+			-->
+			<noscript>
+				JavaScript must be <u>ENABLED!</u><br/>
+			</noscript>
+			<a href="http://www.adobe.com/go/getflashplayer">
+				Adobe Flash&reg; Player required!
+			</a>
+		</div>
+		<!--
+		// In order to comply with licensing conditions, you must place a 
+		// clearly visible and reasonably descriptive link on each page with 
+		// one of the p2gStereoStage[TM] apps, or purchase a license:
+		-->
+		<div style="clear:right; float:right; width:500px;">
+			&nbsp;<br/><a href="http://www.proggies2go.com">Stereoscopic 3D 
+			application by &lt;proggies2go&gt;&trade;</a> &nbsp;(required link)
+		</div>
+		
+<!--
+////////////////////////////////////////////////////////////////////////////////
+// YOU CAN SAFELY IGNORE THE REMAINING CODE... /////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////
+-->
+
+<style type="text/css">
+	body {
+		background-color :    #E0E0E0;
+		font-family      : sans-serif; 
+		font-size        :       11pt;
+	}
+	h1 {
+		font-size       :      14pt;
+		font-weight     :      bold;
+		text-decoration : underline;
+		margin-bottom   :      33px;
+	}
+	pre {
+		font-size : 10pt ;
+	}
+</style>
+
+<div style="clear:right; float:right; width:500px;">&nbsp;<br/>Error message? 
+This sample must run off a HTTP server, or declare this folder a trusted 
+location in the global security settings of your <i>Flash Player.</i><br/><br/>
+Still doesn't work? <a href="http://code.google.com/p/swfobject/" 
+target="_self">Learn how to use SWFObject!</a></div>
+
+<h1>If the app doesn't work:</h1><p>Chances are, you screwed up one or several 
+of the <b>paths to the page components.</b> Check the source code for these 
+items:</p>
+
+<pre>&lt;script <b>src=</b>"./app/p2gStereoStageLIB.js"&gt;
+
+var <b>flashvars</b> = {
+    globalSettingsURL : './app/p2gStereoPhoto.en.xml',
+    imageURL          :       './images/software.jpg'
+};
+
+<b>swfobject.embedSWF</b> (
+    './app/p2gStereoPhoto.swf', 
+    './app/express.swf'
+);
+
+</pre>
+
+<p>Does the applet have a <b>non-zero size?</b> Check here:</p>
+
+<pre><b>.myEmbeddedApp</b> {
+    width  : 500px;
+    height : 375px;
+}
+
+<b>swfobject.embedSWF</b> (
+    '100%',
+    '100%'
+);
+</pre></body></html>

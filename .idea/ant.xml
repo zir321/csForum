@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AntConfiguration">
+    <buildFile url="file://$PROJECT_DIR$/mvnforum/build.xml" />
+    <buildFile url="file://$PROJECT_DIR$/myvietnam/build.xml" />
+    <buildFile url="file://$PROJECT_DIR$/mvnforum/i18n/build.xml" />
+  </component>
+</project>

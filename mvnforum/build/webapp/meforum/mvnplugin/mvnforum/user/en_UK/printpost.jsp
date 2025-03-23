@@ -1,0 +1,155 @@
+<%--
+ - $Header: C:/home/cvsrepository/kb/csforum-1.0.0-rc3-src/mvnforum/srcweb/mvnplugin/mvnforum/user/printpost.jsp,v 1.3 2004/11/15 14:56:23 Ziska Exp $
+ - $Author: Ziska $
+ - $Revision: 1.3 $
+ - $Date: 2004/11/15 14:56:23 $
+ -
+ - ====================================================================
+ -
+ - Copyright (C) 2002-2004 by MyVietnam.net
+ -
+ - This program is free software; you can redistribute it and/or
+ - modify it under the terms of the GNU General Public License
+ - as published by the Free Software Foundation; either version 2
+ - of the License, or any later version.
+ -
+ - All copyright notices regarding mvnForum MUST remain intact
+ - in the scripts and in the outputted HTML.
+ - The "powered by" text/logo with a link back to
+ - http://www.mvnForum.com and http://www.MyVietnam.net in the
+ - footer of the pages MUST remain visible when the pages
+ - are viewed on the internet or intranet.
+ -
+ - This program is distributed in the hope that it will be useful,
+ - but WITHOUT ANY WARRANTY; without even the implied warranty of
+ - MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ - GNU General Public License for more details.
+ -
+ - You should have received a copy of the GNU General Public License
+ - along with this program; if not, write to the Free Software
+ - Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ -
+ - Support can be obtained from support forums at:
+ - http://www.mvnForum.com/mvnforum/index
+ -
+ - Correspondence and Marketing Questions can be sent to:
+ - info@MyVietnam.net
+ -
+ - @author: Minh Nguyen  minhnn@MyVietnam.net
+ - @author: Mai  Nguyen  mai.nh@MyVietnam.net
+ - @author: Igor Manic   imanic@users.sourceforge.net
+ --%>
+<%@ page contentType="text/html;charset=utf-8" %>
+<%@ page errorPage="fatalerror.jsp"%>
+<%@ page import="java.util.*" %>
+<%@ page import="net.myvietnam.mvncore.util.ParamUtil" %>
+<%@ page import="net.myvietnam.mvncore.util.DateUtil" %>
+<%@ page import="net.myvietnam.mvncore.exception.AssertionException" %>
+<%@ page import="net.myvietnam.mvncore.filter.EnableEmotionFilter" %>
+<%@ page import="com.mvnforum.db.*" %>
+<%@ page import="com.mvnforum.MVNForumGlobal" %>
+<%@ page import="com.mvnforum.MyUtil" %>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<%@ include file="inc_common.jsp"%>
+<%
+ThreadBean threadBean  = (ThreadBean)request.getAttribute("ThreadBean");
+PostBean postBean = (PostBean)request.getAttribute("PostBean");
+%>
+<html dir="ltr">
+<head>
+  <title><%=MyUtil.replaceForumName("csForum")%> - Print Post - </title>
+<%@ include file="/mvnplugin/mvnforum/meta.jsp"%>
+<link href="<%=contextPath%>/mvnplugin/mvnforum/css/style.css" rel="stylesheet" type="text/css">
+</head>
+<body leftmargin="0" topmargin="0">
+<br/>
+<table width="98%" border="0" cellspacing="1" cellpadding="0" align="center">
+  <tr>
+    <td>
+    <img src="<%=contextPath%>/mvnplugin/mvnforum/images<%=contextPath%>_logo.gif" border="0" alt="<%=MyUtil.replaceForumName("csForum Homepage")%>" title="<%=MyUtil.replaceForumName("csForum Homepage")%>">
+    </td>
+  </tr>
+</table>
+<br/>
+<%
+ForumCache forumCache = ForumCache.getInstance();
+
+int forumID = threadBean.getForumID();
+String forumName = forumCache.getBean(forumID).getForumName();
+int threadID = threadBean.getThreadID();
+%>
+
+<table width="98%" align="center">
+  <tr class="nav">
+    <td width="100%" nowrap>
+    <a class="nav" href="index"><%=MyUtil.replaceForumName("csForum")%></a><br/>
+    &raquo;&nbsp;
+    <a class="nav" href="listforums">List all forums</a><br/>
+    &raquo;&nbsp;&raquo;&nbsp;
+    Forum: <a class="nav" href="listthreads?forum=<%=forumID%>"><%=forumName%></a><br/>
+    &raquo;&nbsp;&raquo;&nbsp;&raquo;&nbsp;
+    Thread: <a class="nav" href="viewthread?thread=<%=threadID%>"><%=threadBean.getThreadTopic()%></a><br/>
+    &raquo;&nbsp;&raquo;&nbsp;&raquo;&nbsp;&raquo;&nbsp;
+    Post: <a class="nav" href="viewthread?thread=<%=threadID%>#<%=postBean.getPostID()%>"><%=MyUtil.filterTopic(postBean,onlineUser)%></a>
+    </td>
+  </tr>
+  <tr class="messageText">
+    <td><br/>Print at <b><%=onlineUser.getGMTTimestampFormat(DateUtil.getCurrentGMTTimestamp())%></b></td>
+  </tr>
+</table>
+<br/>
+
+<%
+    MemberBean  memberBean = postBean.getMemberBean();
+    if ( (memberBean!=null) && (postBean.getMemberID()!=memberBean.getMemberID()) ) {
+        throw new AssertionException("Member info and Post info don't not match!");
+    }
+%>
+<table class="tborder" width="98%" cellspacing="1" cellpadding="5" align="center">
+  <tr class="trow1">
+    <td>
+      Posted by <b><%=postBean.getMemberName()%></b>
+      at <b><%=onlineUser.getGMTTimestampFormat(postBean.getPostCreationDate())%></b>
+    </td>
+  </tr>
+  <tr class="trow1">
+    <td valign="top">
+      <%if (postBean.getPostIcon().length() > 0) {
+          out.print(EnableEmotionFilter.filter(postBean.getPostIcon() + "&nbsp;&nbsp;", ParamUtil.getContextPath() + MVNForumGlobal.EMOTION_DIR));
+      }%>
+      <b><%=MyUtil.filter(MyUtil.filterTopic(postBean,onlineUser), false/*html*/, true/*emotion*/, true/*mvnCode*/, false/*newLine*/, false/*URL*/,onlineUser)%></b><br/>
+      <%=MyUtil.filter(postBean.getPostBody(), false/*html*/, true/*emotion*/, true/*mvnCode*/, true/*newLine*/, true/*URL*/,onlineUser,postBean.getPostID())%>
+      <%
+      Collection attachBeans = postBean.getAttachmentBeans();
+      if (attachBeans != null) {
+        for (Iterator attachIter = attachBeans.iterator(); attachIter.hasNext(); ) {
+            AttachmentBean attachBean = (AttachmentBean)attachIter.next();
+            int keyID = attachBean.getAttachID() + forumID * 2 + postBean.getPostID()*3;
+        %>
+          ----------------------------------------<br/>
+          <img src="<%=contextPath%>/mvnplugin/mvnforum/images/icon/attach.gif" border="0" alt="Attachment">
+          <a class="command" href="getattachment?attach=<%=attachBean.getAttachID()%>&key=<%=keyID%>"><%=attachBean.getAttachFilename()%></a>
+          (<%=attachBean.getAttachFileSize()%> bytes)
+          (DC: <%=attachBean.getAttachDownloadCount()%>)
+          <%if (attachBean.getAttachDesc().length() > 0) {%>(<%=MyUtil.filter(attachBean.getAttachDesc(), false/*html*/, true/*emotion*/, true/*mvnCode*/, false/*newLine*/, true/*URL*/,onlineUser)%>)<%}%><br/>
+          <%if (attachBean.getAttachMimeType().startsWith("image/") && permission.canGetAttachment(forumID)) {%><img src="getattachment?attach=<%=attachBean.getAttachID()%>" alt="<%=attachBean.getAttachFilename()%>" title="<%=attachBean.getAttachFilename()%>" border="0"><%}%>
+          <br/>
+        <%
+        }
+      }
+      %>
+      <%if (memberBean!=null) {
+          String signature = MyUtil.filter(memberBean.getMemberSignature(), false/*html*/, true/*emotion*/, true/*mvnCode*/, true/*newLine*/, true/*URL*/,onlineUser);
+          if (signature.length() > 0) { %>
+            ----------------------------------------<br/>
+            <%=signature%>
+          <%}
+        }%>
+    </td>
+  </tr>
+</table>
+
+<br/>
+<%@ include file="footer.jsp"%>
+</body>
+</html>

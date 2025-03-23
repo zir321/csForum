@@ -1,0 +1,288 @@
+******************************************************************
+* $Id: TODO.txt,v 1.1 2004/09/13 10:03:45 Behravan Exp $
+******************************************************************
+
+                   mvnForum Todo List
+-------------------------------------------------------
+
+Author: Minh Nguyen - minhnn@MyVietnam.net
+Last update on: $Date: 2004/09/13 10:03:45 $
+
+
+NOTE: All feature suggestions should be discussed at
+      http://www.mvnForum.com/mvnforum/index . Make sure
+      that your feature suggestions are not in this TODO list
+
+
+TODO List: things must be done for version 1.0.0 RC 4
+------------------------------------------------------
+- [TOP PRIORITY] [All] review guest and reimplement full Import/Export feature
+    These two are connected, since you need to handle situations
+    with anonymous posts and attachments
+
+- [TOP PRIORITY] [Minh and someone???] Localize the language resource in Java files
+
+- Place holder for banner in the header.jsp
+
+- In UserManagement, show number of Enable/Disable user, Activated/NonActivated
+
+- Update docs for the RC3
+
+- Check the xml configuration page
+
+- Integrate the build.xml of the docs to the mail build.xml
+
+- Fix bug that press Enter will by pass the Javascript checking
+
+- Limit the post length in the index.jsp
+
+- When send email, allow more FreeMarker variables for Member table
+
+- Vietnamese keyboard cookie
+
+- on the screen which allows you to access the 3 steps of configuration, each edit screen should
+  have a Cancel button - simply taking you back to the main list. basic UI principal i think
+  should apply here - a user should not have to use the back button or click a link above to 'cancel' this action.
+  (thread=1972)
+
+- Question - if a moderator creates a thread, does that mean it is automatically 'approved'.
+  this would make sense to me - otherwise, it is a bit silly - a moderator would not moderate themselves.
+  ()
+
+- Check again the feature "forgot password"
+
+- Send Mail preview
+
+- Update the memberEmailVisable to include : accept email from webmaster
+
+- Add option member_moderation (normal = 0, disabled = 1, pending = 2)
+
+- Change image of member (current image should be for group only)
+
+- Do not filter emoticon if enable_emoticon = false
+
+- Encode url in jsp file to keep session even cookie is disabled
+
+- In addpost.jsp add check Post length (So far, you have used 5 characters)
+
+- Show information about member is in which group
+
+- In index page, add link to delete cookie
+
+- Fix bug in last page in the pager
+
+- Turn on/off board (only admin can view)
+
+- Check CSS with http://jigsaw.w3.org/css-validator
+
+- Check HTML with http://validator.w3.org
+
+- Check userAgent filter at http://www.psychedelix.com/agents.html (google: offline browser)
+
+- Load Timezone Offset when startup (in MyVietnam module)
+
+- There are a couple of time zones that are not offset by an even number of
+  hours different then UTC (aka GMT) - they are x.5 hours different.
+  Do you think the code shown below would be more appropriate? (thread=1566)
+
+    private static long SERVER_TIME_OFFSET = timezone.getOffset(new Date().getTime());
+    public static Timestamp getCurrentGMTTimestamp() {
+        return new Timestamp(System.currentTimeMillis() - SERVER_TIME_OFFSET);
+    }
+
+- It would also be nice if the search results screen redisplayed to the user what words
+  were being searched for to get these results. Perhaps refilling the Search box with
+  what was posted. Or next to "Total posts found" message.  (thread=1118)
+
+- [done, need test] Sua lai DAO pattern de implement tren Oracle with the setCharacterStream (thread=1526)
+
+- Support RSS 2.0 + number of bytes (default, configuarable + customize via url parameter)
+
+- [TOP] Support sort by in RSS (thread=938)
+
+- [Mai]:
+  - websetup  tool
+  - Js message in search.jsp is not very good and correct
+  - restore the configuration files
+
+- Move the package of import/export outside current admin package
+
+- MVNForumConfig.ENABLE_AUTO_FORUM_OWNER = false
+
+- Admin Zone: Change password for user (Admin only)
+
+- Fix bug that in listthreads, the mvncode is is removed or processed correctly
+
+- It would be nice if mvnForum would check the browser for people who were not
+  logged in and then use the preference if people set one in their profile.
+  thread=1947
+
+- Change the combined permission from hard code to a array of individual permission
+
+- I think one of the things that might be confusing about the security is there
+  is no way to view your cumulative permissions from groups etc.
+  (thread=1974)
+
+- Implement MemberInvisiable
+
+DOC TODO:
+- Note lucene implementation for Chinese, Japanese
+
+
+TODO List: things must be done for version 1.1.0 final release
+------------------------------------------------------
+- Fix all reported bugs
+
+
+
+TODO List: things must be done for version 1.1.0 final release
+------------------------------------------------------
+- [TOP PRIORITY] Sticky/Annoucement/Noisy thread option
+- [TOP PRIORITY] Fix all known bugs
+- [TOP PRIORITY] Add a web setup tool
+- [TOP PRIORITY] Need a XML/database schema to store all config
+
+- Since a user may have many posting in one thread, in the results being return,
+  should we collapse the all posting within one thread.
+  (http://www.mvnforum.com/mvnforum/viewthread?thread=1316)
+
+- Database update:
+  * mvnforumForum  : forumModerationEmails
+  * mvnforumThread : threadAttachCount
+
+- paperclip icon showing attachments in listthread
+  http://www.mvnforum.com/mvnforum/viewthread?thread=1357
+
+- Support Jahia: (rss, attachment, form's action must be post, data in tag <head> will be removed)
+
+- this feature will be very userfull when a user doesn't set a watch for a thread and a moderator
+    move the thread in another forum. If the user found a link from the original forum it's easy looking for the thread.
+    (thread=1832)
+
+- Enable/disable search feature
+
+- I suggest adding a menu for using CSS for the admin so he/she
+    can change the colors and looks of the forums. (thread=1834)
+- new Config param: LoginMode: Normal/NoLoginWithSameID/KickoutSameID
+- Scan the attachment
+- Delete users even there are posts from this user
+- Allow config the mvnForum prefix
+- Category a link in ListForums (thread=1598)
+- Escape string in xml
+
+- Add new page to view report of all permission settings
+- Add a JSTL tag to escape the email (and begin to build MyVietnam JSTL lib)
+
+- It would be nice if the tag could be interpreted in the list as well,
+  but if this is difficult (because the close tag isn't there) perhaps
+  it could just be stripped out of the list text.
+  (thread=1518)
+
+- Change build.xml so that mvnforum will use .jar from myvietnam
+  Problem: duplicate jar in 2 modules mvnforum and myvietnam
+  Sollution: change build.xml
+
+- Email thread to friend
+- user1 : 2, user2 : 2, user3 : 1, user4 : 1, user5 : 2, ... (thread=1314)
+
+- I would suggest looking at securityfilter on sourceforge.
+  It is a portable implementation of web container security with
+  specific support for Tomcat. It also contains an easily extendable realm mechanism.
+  (thread=899)
+
+- Fix bug that wrong Chinese file name when attach file
+  http://www.mvnforum.com/mvnforum/viewthread?thread=1446
+
+- Better support for permission mechanism (Private forum)
+- Change the listforums.jsp so that the GUI is like invisionboard
+- Attachment Management
+- Total review of the css (style sheet)
+- Add #lastpost at the end of last post
+- Check the owner can delete post if no reply
+- Change Attach Option language key
+- Change Attach More Option language key
+- Fix :I was able to delete one of my post without provding my correct current password
+- Fix memory problem in attachment download
+  Problem: currently load attach file to memory, may cause OutOfMemoryException
+  Reason: I don't know what to do if some user are download attachment
+          and the Moderator delete the attachment
+  Sollution: make some test about concurrent read and delete
+             Tomcat has a servlet called DefaultServlet, which serve the static file
+             so we could refer and learn how to solve our problem
+  Igor suggestion: see methods in ExportWebHandler getExportXmlZip() and sendToUser()
+- Search : show the relevance value and support search on date range
+- Search by date
+  Problem: not support date search is not convinient
+- Search Entire post/Title only
+- show admin link in User zone, provide option to turn it off
+- Fix bug that wrong order of forum in Quick Go combo box
+- Some text links in AdminZone (Next/Previous) should change to image <img> link
+- Edit attachment description
+- Have a link to send Watch Mail immediately in Admin Zone
+- Search : stop word all mvnCode
+- Show "We remember you" if log in using cookie
+  In the top right in header.jsp: Welcome Admin (We remember you) | Logout
+- Write Config tool for MyVietnam CoreLib
+- Support name invisible
+- Support Guest enable/disable, setting time zone, signature, name, option, ...
+- Change build.xml to support create deploy file: war, ear
+- User moderation (normal, need approval, need activation, no registration)
+- Migration from Jive version 2.6 and later
+
+
+Features after final 1.1.0 release
+------------------------------------------------------
+- [TOP PRIORITY] Change to DAO + Hibernate
+- [TOP PRIORITY] Change to Struts + JSF
+- Support attachment in database
+- Support Private Message
+- https://aspirin.dev.java.net/source/browse/aspirin/ embeded smtp server
+- Automatical delete the post based on time valid range (thread=1607)
+- User cannot remove Inbox, OutBox
+- Finding the first unread post in a thread (thread=1596)
+- My buddy List/Ignore List
+- In public profile, add "Add to My buddy list" and "Add to My Ignore list"
+- Active users in thread/forum
+- Who moderate what forum
+- User Vote, Post Vote, Thread Vote
+- 3. more configuration via. admin-mode - for example, it would be nice to
+   set up default language for all users from that mode.
+   thread 1945
+- 4. admin-interface for smile-management
+   thread 1945
+- It is simple, good, but lack possibility to add picture to each rank - for example, more postings - more stars.
+   thread 1945
+- Who has me on their buddy list
+- Draft mode (thread=2126)
+- Support Poll System
+- Support LDAP
+- Support Chatting (GujChat) www.jabber.org
+- Support Gateway feature
+- Support Extended property ???
+- Support Calendar
+- Customize forum: each picture for each forum (thanks wassup)
+- Member information/fields configuration in the registration page
+- Send email to a group of members
+- Forum Moderation: None - Thread only - Thread and Message
+- Log the post modifications
+- Support Compression Filter (maybe should based on Tomcat example?)
+- Support Post Rating/ Member Rating
+- Allow to config database table name/prefix
+- Profanity filter
+- Have option to turn member's Post Count off for individual forum (such as Test forum)
+- Option to filter html tag or not
+- Admin can change the Member Login ID
+- Support thread/flat modes
+- Forum: Registered Users Only - Registered Users with Guest Read - All access - Private Access
+- Popular dicussion in each forum
+
+- support for j2ee login (thread 1684)
+     I'd love to see mvnforum use the standard j2ee declarative security model (using J-security_check)
+     because this way I could make it use the same logins as other applications developed internally for my
+     intranet portal. Today users have one login (and password) for the forum and other for other apps,
+     and have to re-login each time they click on a link from one app to another.
+     You asked for tutorials and references. Here's some:
+     http://www.informit.com/isapi/product_id~%7B116C8D3F-BE60-47A3-B8EC-EF132654A5A3%7D/content/index.asp
+     http://archive.moreservlets.com/Chapter7.html
+     http://www.onjava.com/pub/a/onjava/2001/08/06/webform.html?page=2
+

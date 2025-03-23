@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<baseElement>
+
+    <dboptions>
+
+        <!--
+
+         if USE_DATASOURCE = false, use the default built-in connection pool
+
+         if USE_DATASOURCE = true,  use the connection pool that Servlet Container provides
+
+        -->
+
+        <use_datasource>false</use_datasource>
+
+        <!--
+
+         You should NOT change the DATABASE_TYPE below
+
+         By default, DATABASE_TYPE = 0
+
+         NOTE: If your database/driver doesnt support scrollable resultset
+
+               (such as some version of Interbase/Firebird), set DATABASE_TYPE = 2
+
+        -->
+
+        <database_type>0</database_type>
+
+        <!--
+
+         Set the below options if you want to use default connection pool
+
+         This is applied if you set USE_DATASOURCE = false
+
+         MINUTES_BETWEEN_REFRESH is the minutes between built-in Connection Pool refreshment
+
+               Some time your database server is set connection timeout too low, such as
+
+               5 minutes, that cause the connection auto disconnected. In this case you should
+
+               set MINUTES_BETWEEN_REFRESH lower than the server connection timeout value
+
+         NOTE: These values can be obtained from the header of the
+
+               sql script for your database
+
+         NOTE: For compatible with future release of mvnForum, we highly
+
+               recommend that use config your database/driver to use unicode utf8 encoding
+
+        -->
+
+        <!---->
+
+        <driver_class_name>com.mysql.jdbc.Driver</driver_class_name>
+
+        <database_url>jdbc:mysql://localhost/dbforum?useUnicode=true&amp;characterEncoding=utf-8</database_url>
+
+        <database_user>root</database_user>
+
+        <database_password>hanna123</database_password>
+
+        <!---->
+
+        <!--
+
+        <driver_class_name>oracle.jdbc.driver.OracleDriver</driver_class_name>
+
+        <database_url>jdbc:oracle:thin:@demuc1dv07:1521:VDC1DV07</database_url>
+
+        <database_url>jdbc:oracle:thin:@webaps:1521:obsdev2</database_url>
+
+        <database_user>forum_production</database_user>
+
+        <database_password>forum_production</database_password>
+
+        -->
+
+        <max_connection>20</max_connection>
+
+        <max_time_to_wait>100000</max_time_to_wait>
+
+        <minutes_between_refresh>30</minutes_between_refresh>
+
+        <!--
+
+         Set the Data source name if you want to use Servlet Container connection pool
+
+         This is applied if you set USE_DATASOURCE = true
+
+        -->
+
+        <datasource_name/>
+
+    </dboptions>
+
+
+
+    <!--
+
+     If you want to block certain IP, just config it here
+
+     Each IP is separated with a character ';'
+
+     Example: to block 2 IPs 255.255.255.0 and 255.255.255.1,
+
+     set it as below:
+
+     BLOCKED_IP = 255.255.255.0;255.255.255.1
+
+    -->
+
+    <ipoptions>
+
+        <blocked_ip/>
+
+    </ipoptions>
+
+
+
+    <!--
+
+     If your server supports sending email without authentication,
+
+       just let the USERNAME and PASSWORD empty
+
+     If your server requires authentication, set USERNAME and PASSWORD
+
+        to the correct values
+
+    -->
+
+    <mailoptions>
+
+        <mail_server>mail.gmx.net</mail_server>
+
+        <!--<mail_server>exch1.softlab.de</mail_server>-->
+
+        <default_mail_from>Romano.Ziska@gmx.de</default_mail_from>
+
+        <!--<default_mail_from>Romano.Ziska@softlab.de</default_mail_from>-->
+
+        <username/>
+
+        <password/>
+
+        <port>25</port>
+
+    </mailoptions>
+
+
+
+    <paramoptions>
+
+        <context_path>/dbforum</context_path>
+
+        <server_path>http://ziska.sytes.net</server_path>
+
+    </paramoptions>
+
+
+
+    <!--
+
+     The timezone of the server
+
+     Ex: if server is in Vietnam, SERVER_HOUR_OFFSET = 7
+
+     Ex: if server is in Mexico , SERVER_HOUR_OFFSET = -6
+
+     Ex: if server is in England, SERVER_HOUR_OFFSET = 0
+
+    -->
+
+    <dateoptions>
+
+        <server_hour_offset>0</server_hour_offset>
+
+    </dateoptions>
+
+    <!--
+
+     If you want to block certain User Agent (such as browser), just config it here
+
+     Each User Agent is separated with a character ';'
+
+     Example: to block 2 User Agents Teleport and Massdownloader,
+
+     set it as below:
+
+     BLOCKED_USER_AGENT = Teleport;Mass Downloader;WebCopier;Wget;Web Downloader;WebZIP;
+
+    -->
+
+    <useragentoptions>
+
+        <blocked_user_agent/>
+
+    </useragentoptions>
+
+
+
+    <!--
+
+      Set the MailInterceptor and ContentInterceptor
+
+    -->
+
+    <interceptor>
+
+        <mailinterceptor_implementation></mailinterceptor_implementation>
+
+        <contentinterceptor_implementation></contentinterceptor_implementation>
+
+        <loginidinterceptor_implementation></loginidinterceptor_implementation>
+
+    </interceptor>
+
+</baseElement>
+

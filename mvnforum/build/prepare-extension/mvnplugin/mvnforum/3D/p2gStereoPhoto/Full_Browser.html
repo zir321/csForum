@@ -1,0 +1,96 @@
+<!DOCTYPE
+    html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd"
+>
+<!--
+// (c)2011 Volker "Bill" Schuelbe - All Rights Reserved
+-->
+<html>
+	<head>
+		<title>
+			&lt;proggies2go&gt;&trade; - 
+			Filling the Browser Window with a p2gStereoStage&trade; App
+		</title>
+		<!--
+		// Hide any overflow:
+		-->
+		<style type="text/css">
+			html, body { 
+				height   :   100%; 
+				overflow : hidden; 
+			}
+			body { 
+				margin : 0; 
+			}
+		</style>
+		<script
+			src="./app/p2gStereoStageLIB.js"
+			type="text/javascript"
+		></script>
+		<script type="text/javascript">
+			var minFlashPlayerVersion = '10.2.152';
+			var parameters = {
+				menu              :   'false',
+				scale             : 'noScale',
+				allowFullScreen   :    'true',
+				allowScriptAccess :  'always',
+				bgcolor           : '#000000',
+				quality           :    'best',
+				wmode             :  'opaque'
+			};
+			var attributes = {
+				id         : 'THE_ACTUAL_APP',
+				name       : 'THE_ACTUAL_APP',
+				styleclass :               '',
+				style      :               ''
+			};
+			var flashvars = {
+				globalSettingsURL : './app/p2gStereoPhoto.en.xml',
+				imageURL          :       './images/software.jpg',
+				stereoArrangement :                           'X',
+				clickURL          :                            '',
+				clickTarget       :                            '',
+				clickTip          :                            '',
+				uiMode            :                             0,
+				stretch           :                         false
+			};
+			//
+			// The <div> THE_APP_GOES_HERE will be replaced by the app, scaling 
+			// to 100% width x 100% height when this function runs. Since the
+			// <body> is styled (above) to hide all overflow, the app will take
+			// over the page <body> and push the <a> link element off the page:
+			//
+			swfobject.embedSWF (
+				'./app/p2gStereoPhoto.swf', 
+				'THE_APP_GOES_HERE',
+				'100%', 
+				'100%', 
+				minFlashPlayerVersion, './app/express.swf',
+				flashvars, parameters, attributes
+			);
+		</script>
+	</head>
+	<body>
+		<!--
+		// Space for the app:
+		-->
+		<div id="THE_APP_GOES_HERE">
+			<noscript>
+				JavaScript must be <u>ENABLED!</u><br/>
+			</noscript>
+			<a href="http://www.adobe.com/go/getflashplayer">
+				Adobe Flash&reg; Player required!
+			</a>
+		</div>
+		<!--
+		// In order to comply with licensing conditions, you must place a 
+		// clearly visible and reasonably descriptive link on each page with 
+		// one of the p2gStereoStage[TM] apps, or purchase a license, With this 
+		// particular configuaration, the link will not show to people, but at 
+		// least the search engines will pick it up:
+		-->
+		<a href="http://www.proggies2go.com">
+			Stereoscopic 3D application by &lt;proggies2go&gt;&trade;
+		</a>
+	</body>
+</html>

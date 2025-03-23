@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+// (c)2011 Volker "Bill" Schuelbe - All Rights Reserved
+//
+// p2gPlaylist_Explained.xml
+// An annotated playlist file for the p2gStereoStage[TM] Flash app.
+-->
+<p2gPlaylist>
+	
+	
+	
+	<!--
+	// Please note, due to variety of available options, the explanations are
+	// spread over three scenes, in order to be more intelligible. This does 
+	// NOT MEAN media can be played only in these configurations. You can mix 
+	// and match media (videos, photos, sounds) in a presentation as needed,
+	// e.g. a video can be followed by a bunch of photos, followed by another
+	// video clip, and so on. EVERY SCENE can have up to 32 MP3 soundtracks 
+	// (or 31 + video sound) with distinct behaviors, and EVERY SCENE can be 
+	// made into a clickable ad (paying customers only) or trigger fancy user 
+	// interactions on the page via javascript: pseudo URLs.
+	-->
+	
+	
+	
+	<!--
+	// <scene> #1
+	// A media item on the playlist. Each playlist is made up of one or several
+	// <scene>s which play in sequence. This first <scene> demonstrates how to 
+	// play a video in two language versions as a clickable advertisement:
+	-->
+	<scene>
+		<!--
+		// <video>
+		// The video clip to play in this scene. If an <image> is found in this
+		// scene as well, the <video> will override the <image>.
+		// language
+		//     String, default "".
+		//     If this matches the global <localization language=""> setting, 
+		//     this video will be shown. If there is no language match, the 
+		//     first valid <video> in this <scene> will be used. A <video> is 
+		//     valid when url and stereoArrangement are assigned. The language 
+		//     feature lets you keep all your multilingual content conveniently 
+		//     on the same playlist.
+		// url
+		//     String, REQUIRED.
+		//     The URL of the video clip. There are four different ways how you
+		//     can play videos:
+		//     (1) Progressive download via HTTP. This is the easiest means of 
+		//         having video on your site. Upload the clip, and reference it 
+		//         in the url attribute. Works with .FLV, .MP4, and .MOV clips.
+		//         Example: http://server.com/videos/myclip.flv
+		//     (2) RTMP streaming off a dedicated media server like Wowza, Red5,
+		//         or Flash Media Server. The p2gStereoStage[TM] system knows 4
+		//         flavors of RTMP: rtmp, rtmpe, rtmpt, and rtmpte. In the URL,
+		//         anything after the last slash is considered the file- or 
+		//         command portion. Anything before the last slash is the path
+		//         to the VOD application. If you must use slashes in the file 
+		//         portion of the URL, you can separate path and file with a "|"
+		//         pipe character. Works with .FLV, .MP4, and .MOV clips.
+		//         Examples:
+		//         rtmp://server.com/vod_apps/sports/mp4:killer_football.mp4
+		//         rtmp://server.com/vod_apps/sports|mp4:killer_baseball.mp4
+		//         rtmp://server.com/vod_apps/sports|mp4:killer/foot/ball.mp4
+		//     (3) HTTP pseudo-streaming with flvStreamer. This works only with
+		//         especially prepared .FLV files, but gives you a streaming 
+		//         experience off any standard HTTP web server without major 
+		//         server-side installation work. To accomplish this, follow 
+		//         these steps:
+		//         (a) Encode your video clip to .FLV and make sure to have the 
+		//         encoder generate a sufficient number of keyframes, e.g. one 
+		//         every 3 seconds. Index the keyframes with the enclosed FLVMDI 
+		//         tool after encoding.
+		//         (b) Install flvStreamer.php or flvStreamer.pl on your web
+		//         server. Don't forget a sensible chmod (e.g. 711) on your 'NIX
+		//         system. Open flvStreamer in a web browser; if the yellow 
+		//         error message appears, the script runs.
+		//         (c) Write flvStreamer's absolute URL to the pseudoStreamer
+		//         attribute of the <player> tag in the global settings file(s).
+		//         (d) From now on, you can use the PSEUDO:// protocol to play 
+		//         video clips with this app, i.e. you enter PSEUDO:// followed 
+		//         by the absolute path to the clip, beginning at the server's 
+		//         DOCUMENT_ROOT (where your very top page lives).
+		//         Example: PSEUDO:///server.com/videos/myclip.flv
+		//     (4) HTTP pseudo-streaming based on a time index, e.g. Lighttpd
+		//         with mod_h264_streaming. If you have this on your web server,
+		//         you can open video URLs in these formats: (examples)
+		//         http://server.com/myclip.mp4?pseudoTimeIndex=time;time=23.45
+		//         http://server.com/myclip.mp4?pseudoTimeIndex=seek;seek=17.33
+		//         http://server.com/myclip.mp4?pseudoTimeIndex=start;start=49
+		//         The query var pseudoTimeIndex tells the player the name of 
+		//         the time index variable controlling the video portion being
+		//         sent by the server. U.S. users: This feature has been tested 
+		//         with "RackSpace Cloud Hosting" (http://www.rackspace.com/) 
+		//         and works with the pseudoTimeIndex=seek configuration.
+		// stereoArrangement
+		//     String, REQUIRED.
+		//     Distribution of the two eye views in the media. This can be 
+		//     X   = Side-by-side, crossed, left eye view on the right.
+		//     XA  = Like "X", but anamorphic. Width is 50% squeezed.
+		//     P   = Side-by-side, parallel, left eye view on the left.
+		//     PA  = Like "P", but anamorphic. Width is 50% squeezed.
+		//     OU  = Over-under arrangement, left eye view on top.
+		//     OUA = Like "OU", but anamorphic. Height is 50% squeezed.
+		//     UO  = KMQ under-over arrangement, right eye view on top.
+		//     UOA = Like "UO", but anamorphic. Height is 50% squeezed.
+		//     NS  = Non-stereoscopic, standard 2D media.
+		-->
+		<video
+			language="en"
+            url="PSEUDO:///videos/cut_above_ad/wide.x.360p.en.flv"
+            stereoArrangement="X"
+        />
+		<video
+			language="de"
+            url="PSEUDO:///videos/cut_above_ad/wide.x.360p.de.flv"
+            stereoArrangement="X"
+        />
+		<!--
+		// <sound>
+		// A sound object used to control the volume of the video.
+		// type
+		//     String, REQUIRED, must be "VIDEO".
+		//     The p2gStereoStage[TM] app knows different types of soundtracks, 
+		//     but only one <sound> of the "VIDEO" type is used to control the 
+		//     mix volume of the video clip(s) regardless of language.
+		// volume
+		//     Number, range 0-1, default 1.
+		//     The volume of the video clip, expressed as a number between "0"
+		//     (muted) and "1" (full blast). Example: 0.75 = 75% volume.
+		-->
+		<sound 
+			type="VIDEO"
+			volume="1"
+		/>
+		<!--
+		// <ad>
+		// Controls the advertising features of this app. This option will only 
+		// function in the apps of PAYING CUSTOMERS.
+		// language
+		//     String, default "".
+		//     If this matches the global <localization language=""> setting, 
+		//     this advertisement becomes active. If there is no language match, 
+		//     the first valid <ad> in this <scene> will be used. An <ad> is 
+		//     valid when at least a clickURL is assigned.
+		// clickURL
+		//     String, REQUIRED.
+		//     The URL where the browser is taken when the user clicks the ad 
+		//     media or the "no skip" button (below).
+		// clickTarget
+		//     String, default "_self".
+		//     The browser window or HTML frame in which to display the document 
+		//     indicated by clickURL. Specify the name of an existing window, or 
+		//     "_self", "_blank", "_parent", "_top".
+		// clickTip
+		//     String, default <localization><clickTip> (in the global XML).
+		//     The tooltip shown over the ad media and the the "no skip" button 
+		//     when the users mouses over them.
+		// noSkipText
+		//     String, default "" ("no skip" feature off).
+		//     If this is not empty, the scrub bar of the player will be covered
+		//     by a button with this text label. The button makes the scrub bar
+		//     effectively unuseable, i.e. the ad can't be skipped. Clicking the 
+		//     button takes the browser to the clickURL, mousing over the button
+		//     shows the clickTip. The special token !SECS! can be used on this
+		//     label to display a second-by-second countdown - see noSkipTime 
+		//     attribute below. To always allow ad skipping, leave this empty.
+		// noSkipTime
+		//     Number, default 0 ("never skip" with noSkipText).
+		//     The number of seconds to prevent the ad from being skipped. If 
+		//     this is set to <= 0, the ad can never be skipped and must play 
+		//     out. If this is set to > 0 the ad must play at least for this 
+		//     many seconds befor the scrub bar (skipping) becomes accessible. 
+		//     If the noSkipText label contains the !SECS! token, the token is 
+		//     replaced by the number of seconds remaining.
+		-->
+		<ad
+			language="en"
+			clickURL="http://www.proggies2go.com/"
+			clickTarget="_blank"
+			clickTip="Visit &lt;proggies2go&gt;™ website."
+			noSkipText="p2gStereoVideo™ presented by &lt;proggies2go&gt;™   [!SECS!]"
+			noSkipTime="4"
+		/>
+		<ad
+			language="fr"
+			clickURL="http://www.proggies2go.com/"
+			clickTarget="_blank"
+			clickTip="Visiter le site web\nde &lt;proggies2go&gt;™."
+			noSkipText="p2gStereoVideo™ présenté par &lt;proggies2go&gt;™   [!SECS!]"
+			noSkipTime="4"
+		/>
+		<ad
+			language="de"
+			clickURL="http://www.proggies2go.de/"
+			clickTarget="_blank"
+			clickTip="&lt;proggies2go&gt;™ Website besuchen."
+			noSkipText="p2gStereoVideo™ präsentiert von &lt;proggies2go&gt;™   [!SECS!]"
+			noSkipTime="4"
+		/>
+	</scene>
+	
+	
+	
+	<!--
+	// <scene> #2
+	// This scene demonstrates the no-frills way of playing a video:
+	-->
+	<scene>
+		<video
+			language="de"
+            url="PSEUDO:///videos/burg_kerpen/wide.x.480p.de.flv"
+            stereoArrangement="X"
+        />
+		<sound 
+			type="VIDEO"
+			volume="1"
+		/>
+		<!--
+		<ad
+			language=""
+			clickURL=""
+			clickTarget=""
+			clickTip=""
+			noSkipText=""
+			noSkipTime=""
+		/>
+		-->
+	</scene>
+	
+	
+	
+	<!--
+	// <scene> #3
+	// The third example explains how to make up a scene from an animated image
+	// and add a thumbnail and a MP3 soundtrack:
+	-->
+	<scene>
+		<!--
+		// <thumbnail>
+		// You can configure the app to show a panel with thumbnails for every
+		// scene, i.e. every photo or video in the show. Think of this as giving
+		// your audience additional navigation through the show, not unlike the 
+		// chapters of a DVD.
+		// url
+		//     String, REQUIRED.
+		//     The URL of the thumbnail image.Thumbnails can only be loaded via
+		//     the http: protocol.
+		// aspect
+		//     String, default "SQUARE".
+		//     The aspect ratio of the thumbnail. Images can be "SQUARE" (1:1 =
+		//     100x100 pixels), "TV" (4:3 = 133x100 pixels), or "WIDE" (16:9 = 
+		//     178x100 pixels). Although any image will be stretched to fit the
+		//     space provided, it is recommended to use images at the dimensions
+		//     suggested here - it just looks better.
+		// Please note, if you don't want to bother with thumbnails, you should
+		// use a hideThumbs setting of "2" (always hidden) to prevent the thumb-
+		// nail panel from popping up with nondescript default icons. You can 
+		// set this globally in the app's config XML, or in the FlashVars object 
+		// of your HTML wrapper.
+		-->
+		<thumbnail
+			url="http://media.proggies2go.com/shows/aidan/thumbs/aidan_collage.jpg"
+			aspect="SQUARE"
+        />
+		<!--
+		// <image>
+		// The image to show and/or animate in this scene. If a <video> is found 
+		// in this scene as well, the <video> will override the <image>.
+		// language
+		//     String, default "".
+		//     If this matches the global <localization language=""> setting, 
+		//     this image will be shown. If there is no language match, the 
+		//     first valid <image> in this <scene> will be used. An <image> is 
+		//     valid when at least url and stereoArrangement are assigned. The 
+		//     language feature lets you keep all your multilingual content 
+		//     conveniently on the same playlist.
+		// url
+		//     String, REQUIRED.
+		//     The URL of the image. Please note, images can only be loaded via 
+		//     the http: protocol.
+		// stereoArrangement
+		//     String, REQUIRED.
+		//     Distribution of the two eye views in the media. Please refer to 
+		//     the <video> tag above for details.
+		// effect
+		//     String, default "NONE".
+		//     If desired, the image can be gently animated (as opposed to a 
+		//     rock-solid still image). Select from these animation options:
+		//     "NONE", "MOVE", "ZOOMIN", "ZOOMOUT", "RANDOM"
+		// scale
+		//     Number, range 0-100, default 0.
+		//     In order for the animation to function, it needs some cropping of
+		//     the borders. This number determines the percentage of cropping.
+		//     Large percentages create a more dramatic movement, smaller ones 
+		//     result in a more subtle animation. A good starting value for your
+		//     own experiments is 10% cropping over 10 seconds.
+		// duration
+		//     Number, range 3-3600, default 3.
+		//     The time for which the image will be shown until the app forwards
+		//     to the next scene.
+		-->
+		<image
+			language="en"
+            url="http://media.proggies2go.com/stereo/aidan/photos/aidan_collage.jpg"
+            stereoArrangement="X"
+			effect="ZOOMIN"
+			scale="0"
+            duration="4"
+        />
+		<!--
+		// <sound>
+		// One of 32 (31 + video) MP3 soundtracks that can be added to a scene.
+		// The sounds - even in different language versions - are mixed live, as 
+		// they are played. This is a very powerful feature and can turn your 
+		// photos and short video clips into a regular multimedia extravaganza.
+		// language
+		//     String, default "".
+		//     If this matches the global <localization language=""> setting, 
+		//     this sound will be played. If there is no language match, the 
+		//     first valid <sound> in this <scene> will be used. A <sound> is 
+		//     valid when all attributes are assigned. The language feature lets 
+		//     you keep all your multilingual content on one playlist.
+		// id
+		//     String, REQUIRED.
+		//     A unique ID to identify this soundtrack throughout the show.
+		// url
+		//     String, default "".
+		//     The URL of an MP3 audio file to play. Leaving this blank will
+		//     unload, i.e. silence, this track. MP3 audio can only be loaded 
+		//     using the http: protocol.
+		// type
+		//     String, default "EFFECT".
+		//     A soundtrack can take on different roles within the show. The
+		//     possible uses for an audio track are:
+		//     EFFECT   = A straight sound effect. Starts playing with the
+		//                visual and ends at the latest when the next scene
+		//                is loaded.
+		//     LOOP     = A looped sound effect playing for the entire scene
+		//                duration. Unloaded when the next scene is shown.
+		//     SYNC     = A sound effect that triggers a SYNC event. Mostly used 
+		//                for narration. The visual will be displayed until the 
+		//                SYNC sound has finished playing. Only then will the 
+		//                show proceed to the next scene. If  multiple SYNC 
+		//                tracks are declared in a scene, the show will forward 
+		//                on the first SYNC event. When using the SYNC feature 
+		//                with images, make sure the <image duration=""> attri-
+		//                bute is set slightly longer than the duration of the 
+		//                SYNC MP3, or the animation will stop prematurely.
+		//     AMBIANCE = A looped sound (typically music) to "set the mood"
+		//                for a block of consecutive scenes. The AMBIANCE 
+		//                sound starts playing whenever the first track is 
+		//                encountered and will continue uninterrupted until 
+		//                it is unloaded by assigning an empty URL to the 
+		//                track with the same ID. Even user interactions, 
+		//                e.g. erraticaly jumping around in the show, will not 
+		//                disturb the AMBIANCE. Only volume and pan are smoothly 
+		//                modified as new scenes are loading. AMBIANCE tracks 
+		//                are an excellent way to tie different scenes together 
+		//                regardles of the visuals shown.
+		//     VIDEO    = Used only in conjunction with the <video> tag to 
+		//                control the mix volume of the original video sound.
+		// volume
+		//     Number, range 0-1, default 1.
+		//     The volume of this soundtrack. For AMBIANCE tracks, volume fades 
+		//     smoothly to new settings as scene changes play out. 
+		//     
+		// pan
+		//     Number, range, min. -1, max. 1, default 1.
+		//     The aural placement of this sound within the stereo panorama of 
+		//     all soundtracks. -1 places the sound all the way to the left, 
+		//     while 1 plays the sound only through the right loudspeaker of a 
+		//     stereo system. For AMBIANCE tracks, pan moves smoothly to new 
+		//     settings as scene changes play out. 
+		-->
+		<sound
+			language="en"
+			id="bg-music"
+			url="http://media.proggies2go.com/stereo/aidan/audio/music_lazy_daze.mp3"
+			type="AMBIANCE"
+			volume="0.5"
+			pan="0"
+		/>
+	</scene>
+	
+	
+	
+</p2gPlaylist>

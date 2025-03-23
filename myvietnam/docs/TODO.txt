@@ -1,0 +1,18 @@
+******************************************************************
+* $Id: TODO.txt,v 1.1 2004/09/13 10:03:47 Behravan Exp $
+******************************************************************
+
+/////////////////////////////////////////////////////////////////////////////
+//                 MyVietnam WebApp Framework - Core Lib
+//                      Version 1.6.0
+//                      $Date: 2004/09/13 10:03:47 $
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+Todo List
+-----------------------------------------
+
+    - support common mvnPlugin: SessionLog, MailList, HitCount, Download
+    - support extract .jar files
+    - add a hack for escape character (eg. &#1234;) in DisableHtmlTagFilter [still need a better solution]

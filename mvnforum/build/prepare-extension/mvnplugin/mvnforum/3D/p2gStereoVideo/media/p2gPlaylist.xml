@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+// (c)2011 Volker "Bill" Schuelbe - All Rights Reserved
+//
+// p2gPlaylist.xml
+// A playlist file for the p2gStereoVideo[TM] Flash app. Please note, this is a
+// subset of the p2gStereoStage[TM] playlist format, using only the video- and
+// advertising-related features of the system.
+-->
+<p2gPlaylist>
+	<!--
+	// <scene>
+	// A media item on the playlist. Each playlist is made up of one or several
+	// <scene>s which play in sequence.
+	-->
+	<scene>
+		<!--
+		// <video>
+		// The video clip to play in this scene.
+		// language
+		//     String, default "".
+		//     If this matches the global <localization language=""> setting, 
+		//     this video will be shown. If there is no language match, the 
+		//     first valid <video> in this <scene> will be used. A <video> is 
+		//     valid when url and stereoArrangement are assigned. The language 
+		//     feature lets you keep all your multilingual content conveniently 
+		//     on the same playlist.
+		// url
+		//     String, REQUIRED.
+		//     The URL of the video clip. There are four different ways how you
+		//     can play videos:
+		//     (1) Progressive download via HTTP. This is the easiest means of 
+		//         having video on your site. Upload the clip, and reference it 
+		//         in the url attribute. Works with .FLV, .MP4, and .MOV clips.
+		//         Example: http://server.com/videos/myclip.flv
+		//     (2) RTMP streaming off a dedicated media server like Wowza, Red5,
+		//         or Flash Media Server. The p2gStereoStage[TM] system knows 4
+		//         flavors of RTMP: rtmp, rtmpe, rtmpt, and rtmpte. In the URL,
+		//         anything after the last slash is considered the file- or 
+		//         command portion. Anything before the last slash is the path
+		//         to the VOD application. If you must use slashes in the file 
+		//         portion of the URL, you can separate path and file with a "|"
+		//         pipe character. Works with .FLV, .MP4, and .MOV clips.
+		//         Examples:
+		//         rtmp://server.com/vod_apps/sports/mp4:killer_football.mp4
+		//         rtmp://server.com/vod_apps/sports|mp4:killer_baseball.mp4
+		//         rtmp://server.com/vod_apps/sports|mp4:killer/foot/ball.mp4
+		//     (3) HTTP pseudo-streaming with flvStreamer. This works only with
+		//         especially prepared .FLV files, but gives you a streaming 
+		//         experience off any standard HTTP web server without major 
+		//         server-side installation work. To accomplish this, follow 
+		//         these steps:
+		//         (a) Encode your video clip to .FLV and make sure to have the 
+		//         encoder generate a sufficient number of keyframes, e.g. one 
+		//         every 3 seconds. Index the keyframes with the enclosed FLVMDI 
+		//         tool after encoding.
+		//         (b) Install flvStreamer.php or flvStreamer.pl on your web
+		//         server. Don't forget a sensible chmod (e.g. 711) on your 'NIX
+		//         system. Open flvStreamer in a web browser; if the yellow 
+		//         error message appears, the script runs.
+		//         (c) Write flvStreamer's absolute URL to the pseudoStreamer
+		//         attribute of the <player> tag in the global settings file(s).
+		//         (d) From now on, you can use the PSEUDO:// protocol to play 
+		//         video clips with this app, i.e. you enter PSEUDO:// followed 
+		//         by the absolute path to the clip, beginning at the server's 
+		//         DOCUMENT_ROOT (where your very top page lives).
+		//         Example: PSEUDO:///server.com/videos/myclip.flv
+		//     (4) HTTP pseudo-streaming based on a time index, e.g. Lighttpd
+		//         with mod_h264_streaming. If you have this on your web server,
+		//         you can open video URLs in these formats: (examples)
+		//         http://server.com/myclip.mp4?pseudoTimeIndex=time;time=23.45
+		//         http://server.com/myclip.mp4?pseudoTimeIndex=seek;seek=17.33
+		//         http://server.com/myclip.mp4?pseudoTimeIndex=start;start=49
+		//         The query var pseudoTimeIndex tells the player the name of 
+		//         the time index variable controlling the video portion being
+		//         sent by the server. U.S. users: This feature has been tested 
+		//         with "RackSpace Cloud Hosting" (http://www.rackspace.com/) 
+		//         and works with the pseudoTimeIndex=seek configuration.
+		// stereoArrangement
+		//     String, REQUIRED.
+		//     Distribution of the two eye views in the media. This can be 
+		//     X   = Side-by-side, crossed, left eye view on the right.
+		//     XA  = Like "X", but anamorphic. Width is 50% squeezed.
+		//     P   = Side-by-side, parallel, left eye view on the left.
+		//     PA  = Like "P", but anamorphic. Width is 50% squeezed.
+		//     OU  = Over-under arrangement, left eye view on top.
+		//     OUA = Like "OU", but anamorphic. Height is 50% squeezed.
+		//     UO  = KMQ under-over arrangement, right eye view on top.
+		//     UOA = Like "UO", but anamorphic. Height is 50% squeezed.
+		//     NS  = Non-stereoscopic, standard 2D media.
+		-->
+		<video
+			language="en"
+            url="PSEUDO:///videos/cut_above_ad/wide.x.360p.en.flv"
+            stereoArrangement="X"
+        />
+		<video
+			language="de"
+            url="PSEUDO:///videos/cut_above_ad/wide.x.360p.de.flv"
+            stereoArrangement="X"
+        />
+		<!--
+		// <sound>
+		// A sound object used to control the volume of the video.
+		// type
+		//     String, REQUIRED, must be "VIDEO".
+		//     The p2gStereoStage[TM] system knows several different types of 
+		//     soundtracks, but p2gStereoVideo[TM] uses only the "VIDEO" type 
+		//     to set the base volume of any video clip found in this scene, 
+		//     regardless of language.
+		// volume
+		//     Number, range 0-1, default 1.
+		//     The volume of the video clip, expressed as a number between "0"
+		//     (muted) and "1" (full blast). Example: 0.75 = 75% volume.
+		-->
+		<sound 
+			type="VIDEO"
+			volume="1"
+		/>
+		<!--
+		// <ad>
+		// Controls the advertising features of this app. This option will only 
+		// function in the apps of PAYING CUSTOMERS.
+		// language
+		//     String, default "".
+		//     If this matches the global <localization language=""> setting, 
+		//     this advertisement becomes active. If there is no language match, 
+		//     the first valid <ad> in this <scene> will be used. An <ad> is 
+		//     valid when at least a clickURL is assigned.
+		// clickURL
+		//     String, REQUIRED.
+		//     The URL where the browser is taken when the user clicks the ad 
+		//     media or the "no skip" button (below).
+		// clickTarget
+		//     String, default "_self".
+		//     The browser window or HTML frame in which to display the document 
+		//     indicated by clickURL. Specify the name of an existing window, or 
+		//     "_self", "_blank", "_parent", "_top".
+		// clickTip
+		//     String, default <localization><clickTip> (in the global XML).
+		//     The tooltip shown over the ad media and the the "no skip" button 
+		//     when the users mouses over them.
+		// noSkipText
+		//     String, default "" ("no skip" feature off).
+		//     If this is not empty, the scrub bar of the player will be covered
+		//     by a button with this text label. The button makes the scrub bar
+		//     effectively unuseable, i.e. the ad can't be skipped. Clicking the 
+		//     button takes the browser to the clickURL, mousing over the button
+		//     shows the clickTip. The special token !SECS! can be used on this
+		//     label to display a second-by-second countdown - see noSkipTime 
+		//     attribute below. To always allow ad skipping, leave this empty.
+		// noSkipTime
+		//     Number, default 0 ("never skip" with noSkipText).
+		//     The number of seconds to prevent the ad from being skipped. If 
+		//     this is set to <= 0, the ad can never be skipped and must play 
+		//     out. If this is set to > 0 the ad must play at least for this 
+		//     many seconds befor the scrub bar (skipping) becomes accessible. 
+		//     If the noSkipText label contains the !SECS! token, the token is 
+		//     replaced by the number of seconds remaining.
+		-->
+		<ad
+			language="en"
+			clickURL="http://www.proggies2go.com/"
+			clickTarget="_blank"
+			clickTip="Visit &lt;proggies2go&gt;™ website."
+			noSkipText="p2gStereoVideo™ presented by &lt;proggies2go&gt;™   [!SECS!]"
+			noSkipTime="4"
+		/>
+		<ad
+			language="fr"
+			clickURL="http://www.proggies2go.com/"
+			clickTarget="_blank"
+			clickTip="Visiter le site web\nde &lt;proggies2go&gt;™."
+			noSkipText="p2gStereoVideo™ présenté par &lt;proggies2go&gt;™   [!SECS!]"
+			noSkipTime="4"
+		/>
+		<ad
+			language="de"
+			clickURL="http://www.proggies2go.de/"
+			clickTarget="_blank"
+			clickTip="&lt;proggies2go&gt;™ Website besuchen."
+			noSkipText="p2gStereoVideo™ präsentiert von &lt;proggies2go&gt;™   [!SECS!]"
+			noSkipTime="4"
+		/>
+	</scene>
+	<scene>
+		<video
+			language="de"
+            url="PSEUDO:///videos/burg_kerpen/wide.x.480p.de.flv"
+            stereoArrangement="X"
+        />
+		<sound 
+			type="VIDEO"
+			volume="1"
+		/>
+		<!--
+		<ad
+			language=""
+			clickURL=""
+			clickTarget=""
+			clickTip=""
+			noSkipText=""
+			noSkipTime=""
+		/>
+		-->
+	</scene>
+</p2gPlaylist>

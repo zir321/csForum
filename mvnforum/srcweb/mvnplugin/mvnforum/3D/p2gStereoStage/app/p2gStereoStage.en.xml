@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+// (c)2011 Volker "Bill" Schuelbe - All Rights Reserved
+//
+// p2gStereoStage.xml
+// Global settings for the p2gStereoStage[TM] Flash app. This file must be in
+// the same directory as the app's SWF binary, or specified in the FlashVars 
+// object of your HTML wrapper.
+-->
+<p2gStereoStage>
+	<!--
+	// <player>
+	// frameRate:
+	//     Number, default "24", minimum "5", maximum "100". The number of 
+	//     frames rendered per second when images are zoomed or viewed with 
+	//     time-for-space animation. You can decrease CPU usage on pages with 
+	//     multiple app instances by setting this to a lower frame rate, but 
+	//     animations will quickly become quite jerky.
+	// loaderLatency
+	//     (For internal use only - do not mess with this setting!)
+	// pseudoStreamer
+	//     String, default = "".
+	//     The URL of the flvStreamer.pl or flvStreamer.php programs on your 
+	//     server. These server-side programs are used to deliver a streaming 
+	//     VOD user experience from any standard HTTP web server. Please note, 
+	//     hogging bandwith on <proggies2go>[TM] by attempting to use the sample 
+	//     URL below with your videos is pointless: it will not work! You MUST 
+	//     install flvStreamer ON YOUR OWN SERVER and have a crossdomain-policy 
+	//     (crossdomain.xml) to match.
+	// autoPlay
+	//     Boolean, default "false"
+	//     Determines whether media and playlists start playing immediately 
+	//     after loading. You can override this in the FlashVars object of your 
+	//     HTML wrapper.
+	// autoRewind
+	//     Boolean, default "true"
+	//     Determines whether media "rewind" automatically after they have 
+	//     played out completely. You can override this in the FlashVars object 
+	//     of your HTML wrapper.
+	-->
+	<player 
+		frameRate="30"
+		loaderLatency="0.333"
+		pseudoStreamer="http://media.proggies2go.com/apps/extra/stream/flvStreamer.pl"
+		autoPlay="false"
+		autoRewind="true"
+	/>
+	<!--
+	// <userInterface>
+	// uiMode
+	//     Number, default "0", minimum "0", maximum "3".
+	//     Determines whether and how the user interface is hidden.
+	//     0 = UI is always visible, but hides within 1 second of going to 
+	//         fullscreen display. In fullscreen mode, the UI appears again when 
+	//         mousing over the bottom of the app. Returning to normal mode also 
+	//         shows the UI again.
+	//     1 = UI appears only when mousing over the bottom of the app.
+	//     2 = UI is always visible.
+	//     3 = UI is never visible.
+	// hideThumbs:
+	//     Number, default "1", minimum "0", maximum "2".
+	//     Determines whether and how the thumbnails on top of the app are 
+	//     hidden. "0" means, the thumbnails are never hidden, i.e. permanently 
+	//     visible. "1" means, the thumbnail panel reacts to mouse movements, 
+	//     i.e. appears when the mouse moves over the top edge of the app and 
+	//     disappears when mousing off the panel. "2" means, the thumbnails are 
+	//     hidden at all times. You can override this behavior in the FlashVars 
+	//     object of your HTML wrapper.
+	// zoomTime:
+	//     Number, default "0.333", minimum "0.333", maximum "3".
+	//     The time for the zoom function to completely zoom in/out, in seconds.
+	// maxZoomFactor:
+	//     Number, default "2", minimum "1.333", maximum "7".
+	//     Sets the maximum enlargement the zoom function can achieve.  
+	// maxConvergence:
+	//     Number, default "0.07", minimum "0.01", maximum "0.15". 
+	//     A fraction controlling how much of the display is sacrificed in order
+	//     to allow convergence adjustments. The default value of 0.07 zooms in 
+	//     the display by 7 percent, i.e. the underlying left- and right eye 
+	//     views are enlarged to 107%.
+	// rcAnaglyphDisplay:
+	//     String, default "ARCV".
+	//     The anaglyph filter used when the red-cyan button is clicked.
+	//     Valid filters are: ARCD = Dubois-optimized
+	//                        ARCV = VWS-optimized
+	//                        ARCO = gamma-optimized
+	//                        ARCF = full color
+	//                        ARCH = half color
+	//                        ARCG = greyscale
+	// ybAnaglyphDisplay:
+	//     String, default "AYBH".
+	//     The anaglyph filter used when the yellow-blue button is clicked.
+	//     Valid filters are: AYBD = Dubois-optimized
+	//                        AYBF = full color
+	//                        AYBH = half color
+	//                        AYBG = greyscale
+	// gmAnaglyphDisplay:
+	//     String, default "AGMH".
+	//     The anaglyph filter used when the yellow-blue button is clicked.
+	//     Valid filters are: AGMD = Dubois-optimized
+	//                        AGMF = full color
+	//                        AGMH = half color
+	//                        AGMG = greyscale
+	// storeStereoMethod:
+	//     Boolean, default "true".
+	//     Enables the app to store the user-selected 3D stereo display method 
+	//     and the state of the "swap views" button in a "Flash cookie". Instead 
+	//     of the <display stereoMethod=""> setting below, the user choice will 
+	//     be applied to the display on every future app start. Put differently, 
+	//     the <display stereoMethod=""> attribute is demoted to a "first-run" 
+	//     default. If you must force your stereo method on the user (not 
+	//     recommended) you must change this setting to "false". However, 
+	//     remember that your audience has a certain 3D hardware (e.g. glasses) 
+	//     to work with and won't change the stereo method willy-nilly. For 
+	//     example, if someone owns a 3D monitor, it will be annoying to them 
+	//     if you switch them to anaglyphs with every clip! Use this at your 
+	//     own peril.
+	-->
+	<userInterface 
+		uiMode="0"
+		hideThumbs="1"
+		zoomTime="0.5"
+		maxZoomFactor="2.5"
+		maxConvergence="0.07"
+		rcAnaglyphDisplay="ARCV"
+		ybAnaglyphDisplay="AYBH"
+		gmAnaglyphDisplay="AGMH"
+		storeStereoMethod="true"
+	/>
+	<!--
+	// <display>
+	// stereoMethod:
+	//     String, default "ARCV".
+	//     Indicates which 3D display method to use. Supported methods are:
+	//     RILO = Row interleaved composite, left eye view in odd rows.
+	//     CILO = Column interleaved composite, left eye view in odd columns.
+	//     DI00 = Diagonal interleaved composite, left eye view at pixel 0, 0.
+	//     A??? = Anaglyph composite. The second, third, and fourth letter 
+	//            determine the filter color scheme to use, e.g.
+	//            ARCV = VWS-optimized red-cyan anaglyph filter.
+	//            ARCD = Dubois-optimized red-cyan anaglyph filter.
+	//            ARCO = Gamma-optimized red-cyan anaglyph filter.
+	//            ARCF = Full color red-cyan anaglyph filter.
+	//            ARCH = Half color red-cyan anaglyph filter.
+	//            ARCG = Greyscale red-cyan anaglyph filter.
+	//            Other color schemes are AYBD, AYBF, AYBH, AYBG AGMD, AGMF, 
+	//            AGMH, and AGMG. The selected method should match the one in 
+	//            the <userInterface> section.
+	//     TV   = Anamorphic side-by-side parallel views, left eye on left side.
+	//     NVD  = Shuttering for nVidia 3D Vision and similar systems.
+	//     HOL  = Holoblade over-under. Upside-down, mirrored, left view on top.
+	//     MIR  = Parallel side-by-side stereo views, right eye view mirrored.
+	//     UO   = KMQ under-over views, right eye view on top.
+	//     X    = Cross-eyed side-by-side stereo views.
+	//     TFS  = Time-for-space animation, non-stereoscopic.
+	//     ADJ  = Adjustment composite display, non-stereoscopic.
+	//     Please note, if the <userInterface storeStereoMethod="true"> above is
+	//     set to "true", the stereoMethod will be applied only the very first
+	//     time the user downloads this app. Thereafter, the app applies the 
+	//     stored user selection. If you want to force your stereo method on  
+	//     the user (positively not recommended) change the storeStereoMethod 
+	//     attribute above to "false".
+	// stretch:
+	//     Boolean, default "false".
+	//     Normally, the app maintains the original aspect ratio of loaded 
+	//     media. Setting this attribute to true will stretch all composite 
+	//     displays to fill the entire available space. This does not apply to 
+	//     side-by-side or over-under display methods. You can override this
+	//     setting in the FlashVars object of your HTML wrapper.
+	// smoothing:
+	//     Boolean, default "true".
+	//     Controls whether the apps's display is smooth (antialiased) or 
+	//     jagged. Smoothing requires extra processing power, so turning it off 
+	//     can lead to performance increases.
+	// tfsTime:
+	//     Number, default "0.75", minimum "0.1", maximum "10".
+	//     Controls the speed applied to time-for-space animations, in seconds 
+	//     per half-cycle, i.e. seconds between left and right view.
+	-->
+	<display
+		stereoMethod="ARCV"
+		stretch="false" 
+		smoothing="true"
+		tfsTime="0.75"
+	/>
+	<!--
+	// <branding>
+	// Allows for the corporate branding of the "About..." box. This option will
+	// only function in the apps of PAYING CUSTOMERS.
+	// logoURL:
+	//     String, default "".
+	//     The URL to a logo image on your server. Please bear in mind what the 
+	//     smallest embedding size for your app is: Don't blow the "About..." 
+	//     window way out of proportion; it must still fit within the app.
+	// logoWidth:
+	//     Number, minimum "10", maximum "300", default "0".
+	//     This should be the physical width of the logo image. However, the 
+	//     app will scale your logo to fit this size. See logoEnhance below.
+	// logoHeight:
+	//     Number, minimum "10", maximum "300", default "0".
+	//     This should be the physical height of the logo image. However, the 
+	//     app will scale your logo to fit this size. See logoEnhance below.
+	// logoEnhance:
+	//     Boolean, default "false".
+	//     If the logoWidth and logoHeight dimensions do not reflect the actual 
+	//     physical size of the image, the app will attempt to smoothly scale 
+	//     it. Scaling is likely to create some blurriness, which may be fixed 
+	//     with a logoEnhance="true" setting. Naturally, you will get a better 
+	//     result by optimizing your logo image in a graphics program, but in a 
+	//     pinch, this may work fine. 
+	// text:
+	//     String, default "".
+	//     The line of text under the logo, i.e. a clever slogan. Like in 
+	//     JavaScript, you can use "\n" as a line break character to create 
+	//     additional lines. If you don't enter a text here, the default box 
+	//     with the proggies2go[TM] credits will be shown.
+	// textSize:
+	//     Number, minimum "10", maximum "32", default "14".
+	//     Determines the slogan text size.
+	// textStyle:
+	//     String, default "bold".
+	//     Sets "normal", "bold", "italic", or "bolditalic" style for the
+	//     slogan text.
+	// textColor:
+	//     String, default "#000000" (black);
+	//     Determines the slogan text color.
+	-->
+	<!--
+	<branding
+		logoURL="./images/myFancyLogo.png"
+		logoWidth="200"
+		logoHeight="150"
+		logoEnhance="false"
+		
+		rem="
+		// Branding will NOT activate without a text!
+		"
+		text="We're the best in the business!"
+		
+		textSize="18"
+		textStyle="bold"
+		textColor="#A00030"
+	/>
+	-->
+	<!--
+	// <localization>
+	// These settings pertain to the translation of the app in a language other 
+	// than English. Submit your settings to volker.schuelbe@proggies2go.com, 
+	// if you translate this to your language, so your fellow countrymen may 
+	// benefit from this also.
+	-->
+	<localization language="en">
+		<!-- Token: \n -->
+		<tooltips>
+			<display>
+				Zoom: Click and\ndrag the mouse.
+			</display>
+			<clickTip>
+				Advertisement
+			</clickTip>
+			<bigPlayOverlay>
+				Click to play.
+			</bigPlayOverlay>
+			<volumeButton>
+				Adjust volume.\n
+				Click to mute/unmute.
+			</volumeButton>
+			<playButton>
+				Play or pause media (toggle).
+			</playButton>
+			<previousButton>
+				Display previous media.
+			</previousButton>
+			<nextButton>
+				Display next media.
+			</nextButton>
+			<scrubBar>
+				Slide to seek within media.\n
+				Double-click &#8220;rewinds&#8221; to 00:00.
+			</scrubBar>
+			<fullScrButton>
+				Toggle fullscreen display on or off.
+			</fullScrButton>
+			<threeDeeButton>
+				Change 3D viewing options and\n
+				adapt player to your equipment.
+			</threeDeeButton>
+			<swapButton>
+				Swap 3D left/right eye views.
+			</swapButton>
+			<onOffButton>
+				Toggle between 3D and 2D viewing.
+			</onOffButton>
+			<convergence>
+				Correct convergence (parallax).\n
+				Double-click slider to reset to 0.
+			</convergence>
+			<riloButton>
+				Display row-interleaved for 3D monitor.
+			</riloButton>
+			<ciloButton>
+				Display column-interleaved for 3D monitor.
+			</ciloButton>
+			<di00Button>
+				Display checkerboard pattern\n
+				for 3DTV or 3D projector.
+			</di00Button>
+			<arcButton>
+				Use red-cyan anaglyph glasses.
+			</arcButton>
+			<aybButton>
+				Use yellow-blue anaglyph glasses.\n
+				(ColorCode 3-D&#8482; compatible)
+			</aybButton>
+			<agmButton>
+				Use green-magenta anaglyph glasses.\n
+				(TrioScopics&#8482; compatible)
+			</agmButton>
+			<tfsButton>
+				2D display with time-for-space animation.
+			</tfsButton>
+			<tvButton>
+				Anamorphic (50% squeezed)\n
+				side-by-side display for 3DTVs.
+			</tvButton>
+			<nvdButton>
+				COMING SOON:\n
+				Support for nVidia 3D Vision&#8482;\n
+				and other shutter-based systems.
+			</nvdButton>
+			<holButton>
+				Use viewer with two hinged mirrors.\n
+				(Japanese Holoblade&#8482; viewer)
+			</holButton>
+			<mirButton>
+				Use a common household or pocket mirror.
+			</mirButton>
+			<uoButton>
+				Use KMQ&#8482; prism viewer.
+			</uoButton>
+			<xButton>
+				Display for cross-eyed freeviewing.\n
+				(Swap sides for parallel viewing.)
+			</xButton>
+			<adjButton>
+				2D semi-transparent overlay display\n
+				for convergence adjustment.
+			</adjButton>
+			<shareButton>
+				Share this media with your friends!
+			</shareButton>
+			<aboutButton>
+				View version and copyright information.
+			</aboutButton>
+		</tooltips>
+		<messages>
+			<!-- Tokens: !P2G!, \n -->
+			<aboutBox 
+				about="About"
+				lastName="Schuelbe"
+				rightsReserved="All Rights Reserved"
+				updates="Updates"
+				inquiries="Inquiries"
+				visit="Visit !P2G! website"
+			/>
+			<javaScriptLibError
+				title="JavaScript Error"
+				button="OK"
+			>
+				The JavaScript library &#8220;p2gStereoStageLIB.js&#8221; can't 
+				be accessed, or the script is faulty. This library is required 
+				for all p2gStereoStage&#8482; applications to function properly.
+			</javaScriptLibError>
+			<!-- Tokens: !ADD_INFO! -->
+			<playlistError
+				title="XML Playlist Error"
+				button="OK"
+			>
+				The XML playlist file could not be loaded, or there was a 
+				problem parsing the data.\n\nAdditional Info:\n!ADD_INFO!
+			</playlistError>
+			<!-- Tokens: !URL!, \n -->
+			<mediaLoaderError
+				title="Media Loader Error"
+				button="OK"
+			>
+				The media file &#8220;!URL!&#8221; could not be loaded. The file 
+				may not exist at this URL, the media type is not supported, or 
+				the  server is not responding.
+			</mediaLoaderError>
+			<!-- Tokens: !URL!, !STARR!, \n -->
+			<stereoSourceError
+				title="Stereo Source Error"
+				button="OK"
+			>
+				The media file &#8220;!URL!&#8221; could not be loaded. The 
+				indicated code of &#8220;!STEREO!&#8221; is not a valid stereo 
+				arrangement.
+			</stereoSourceError>
+			<!-- Tokens: !P2G!, \n -->
+			<licensingViolation
+				title="Licensing Violation"
+				button="OK"
+			>
+				In order to use !P2G! FREE of charge, you must place a clearly 
+				visible LINK to our website on every page showing our apps. 
+				Sites with paid licenses are not required to place backlinks.
+			</licensingViolation>
+		</messages>
+		<shareOptions>
+			<eMail 
+				address="MY_FRIEND@SOMEWHERE.COM"
+				REM="
+				// Token for header attribute: !SITE!
+				"
+				header="Really cool 3D presentation on !SITE!!" 
+				body="You MUST SEE this really cool 3D presentation:" 
+			/>
+		</shareOptions>
+	</localization>
+</p2gStereoStage>

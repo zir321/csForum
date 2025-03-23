@@ -1,0 +1,1366 @@
+
+CREATE TABLE MVNFORUMATTACHMENT
+(
+  ATTACHID             INTEGER                  NOT NULL,
+  POSTID               INTEGER                  NOT NULL,
+  MEMBERID             INTEGER                  NOT NULL,
+  ATTACHFILENAME       VARCHAR2(250),
+  ATTACHFILESIZE       INTEGER                  NOT NULL,
+  ATTACHMIMETYPE       VARCHAR2(70),
+  ATTACHDESC           VARCHAR2(250),
+  ATTACHCREATIONIP     VARCHAR2(20)             NOT NULL,
+  ATTACHCREATIONDATE   TIMESTAMP(6)             NOT NULL,
+  ATTACHMODIFIEDDATE   TIMESTAMP(6)             NOT NULL,
+  ATTACHDOWNLOADCOUNT  INTEGER                  NOT NULL,
+  ATTACHOPTION         INTEGER                  NOT NULL,
+  ATTACHSTATUS         INTEGER                  NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMCATEGORY
+(
+  CATEGORYID            INTEGER                 NOT NULL,
+  PARENTCATEGORYID      INTEGER                 NOT NULL,
+  CATEGORYNAME          VARCHAR2(250)           NOT NULL,
+  CATEGORYDESC          LONG,
+  CATEGORYCREATIONDATE  TIMESTAMP(6)            NOT NULL,
+  CATEGORYMODIFIEDDATE  TIMESTAMP(6)            NOT NULL,
+  CATEGORYORDER         INTEGER                 NOT NULL,
+  CATEGORYOPTION        INTEGER                 NOT NULL,
+  CATEGORYSTATUS        INTEGER                 NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMFAVORITETHREAD
+(
+  MEMBERID              INTEGER                 NOT NULL,
+  THREADID              INTEGER                 NOT NULL,
+  FORUMID               INTEGER                 NOT NULL,
+  FAVORITECREATIONDATE  TIMESTAMP(6)            NOT NULL,
+  FAVORITETYPE          INTEGER                 NOT NULL,
+  FAVORITEOPTION        INTEGER                 NOT NULL,
+  FAVORITESTATUS        INTEGER                 NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMFORUM
+(
+  FORUMID              INTEGER                  NOT NULL,
+  CATEGORYID           INTEGER                  NOT NULL,
+  LASTPOSTMEMBERNAME   VARCHAR2(30),
+  FORUMNAME            VARCHAR2(250)            NOT NULL,
+  FORUMDESC            LONG,
+  FORUMCREATIONDATE    TIMESTAMP(6)             NOT NULL,
+  FORUMMODIFIEDDATE    TIMESTAMP(6)             NOT NULL,
+  FORUMLASTPOSTDATE    TIMESTAMP(6)             NOT NULL,
+  FORUMORDER           INTEGER                  NOT NULL,
+  FORUMTYPE            INTEGER                  NOT NULL,
+  FORUMFORMATOPTION    INTEGER                  NOT NULL,
+  FORUMOPTION          INTEGER                  NOT NULL,
+  FORUMSTATUS          INTEGER                  NOT NULL,
+  FORUMMODERATIONMODE  INTEGER                  NOT NULL,
+  FORUMPASSWORD        VARCHAR2(40),
+  FORUMTHREADCOUNT     INTEGER                  NOT NULL,
+  FORUMPOSTCOUNT       INTEGER                  NOT NULL,
+  FORUMFORM            INTEGER                  NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMGROUPFORUM
+(
+  GROUPID     INTEGER                           NOT NULL,
+  FORUMID     INTEGER                           NOT NULL,
+  PERMISSION  INTEGER                           NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMGROUPPERMISSION
+(
+  GROUPID     INTEGER                           NOT NULL,
+  PERMISSION  INTEGER                           NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMGROUPS
+(
+  GROUPID            INTEGER                    NOT NULL,
+  GROUPOWNERID       INTEGER                    NOT NULL,
+  GROUPOWNERNAME     VARCHAR2(30),
+  GROUPNAME          VARCHAR2(250)              NOT NULL,
+  GROUPDESC          LONG,
+  GROUPOPTION        INTEGER                    NOT NULL,
+  GROUPCREATIONDATE  TIMESTAMP(6)               NOT NULL,
+  GROUPMODIFIEDDATE  TIMESTAMP(6)               NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMMEMBER
+(
+  MEMBERID              INTEGER                 NOT NULL,
+  MEMBERNAME            VARCHAR2(30)            NOT NULL,
+  MEMBERPASSWORD        VARCHAR2(40)            NOT NULL,
+  MEMBERFIRSTEMAIL      VARCHAR2(60)            NOT NULL,
+  MEMBEREMAIL           VARCHAR2(60)            NOT NULL,
+  MEMBEREMAILVISIBLE    INTEGER                 NOT NULL,
+  MEMBERNAMEVISIBLE     INTEGER                 NOT NULL,
+  MEMBERFIRSTIP         VARCHAR2(20)            NOT NULL,
+  MEMBERLASTIP          VARCHAR2(20)            NOT NULL,
+  MEMBERVIEWCOUNT       INTEGER                 NOT NULL,
+  MEMBERPOSTCOUNT       INTEGER                 NOT NULL,
+  MEMBERCREATIONDATE    TIMESTAMP(6)            NOT NULL,
+  MEMBERMODIFIEDDATE    TIMESTAMP(6)            NOT NULL,
+  MEMBERLASTLOGON       TIMESTAMP(6)            NOT NULL,
+  MEMBEROPTION          INTEGER                 NOT NULL,
+  MEMBERSTATUS          INTEGER                 NOT NULL,
+  MEMBERACTIVATECODE    VARCHAR2(40),
+  MEMBERTEMPPASSWORD    VARCHAR2(40),
+  MEMBERMESSAGECOUNT    INTEGER                 NOT NULL,
+  MEMBERMESSAGEOPTION   INTEGER                 NOT NULL,
+  MEMBERPOSTSPERPAGE    INTEGER                 NOT NULL,
+  MEMBERWARNCOUNT       INTEGER                 NOT NULL,
+  MEMBERVOTECOUNT       INTEGER                 NOT NULL,
+  MEMBERVOTETOTALSTARS  INTEGER                 NOT NULL,
+  MEMBERREWARDPOINTS    INTEGER                 NOT NULL,
+  MEMBERTITLE           VARCHAR2(250),
+  MEMBERTIMEZONE        INTEGER                 NOT NULL,
+  MEMBERSIGNATURE       VARCHAR2(250),
+  MEMBERAVATAR          VARCHAR2(200),
+  MEMBERSKIN            VARCHAR2(70),
+  MEMBERLANGUAGE        VARCHAR2(70),
+  MEMBERFIRSTNAME       VARCHAR2(70),
+  MEMBERLASTNAME        VARCHAR2(70),
+  MEMBERGENDER          INTEGER                 NOT NULL,
+  MEMBERBIRTHDAY        DATE                    NOT NULL,
+  MEMBERADDRESS         VARCHAR2(150),
+  MEMBERCITY            VARCHAR2(70),
+  MEMBERSTATE           VARCHAR2(70),
+  MEMBERCOUNTRY         VARCHAR2(70),
+  MEMBERPHONE           VARCHAR2(40),
+  MEMBERMOBILE          VARCHAR2(40),
+  MEMBERFAX             VARCHAR2(40),
+  MEMBERCAREER          VARCHAR2(50),
+  MEMBERHOMEPAGE        VARCHAR2(200),
+  MEMBERYAHOO           VARCHAR2(70),
+  MEMBERAOL             VARCHAR2(70),
+  MEMBERICQ             VARCHAR2(70),
+  MEMBERMSN             VARCHAR2(70),
+  MEMBERCOOLLINK1       VARCHAR2(200),
+  MEMBERCOOLLINK2       VARCHAR2(200)
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMMEMBERFORUM
+(
+  MEMBERID    INTEGER                           NOT NULL,
+  FORUMID     INTEGER                           NOT NULL,
+  PERMISSION  INTEGER                           NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMMEMBERGROUP
+(
+  GROUPID       INTEGER                         NOT NULL,
+  MEMBERID      INTEGER                         NOT NULL,
+  MEMBERNAME    VARCHAR2(30)                    NOT NULL,
+  PRIVILEGE     INTEGER                         NOT NULL,
+  CREATIONDATE  TIMESTAMP(6)                    NOT NULL,
+  MODIFIEDDATE  TIMESTAMP(6)                    NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMMEMBERPERMISSION
+(
+  MEMBERID    INTEGER                           NOT NULL,
+  PERMISSION  INTEGER                           NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMMESSAGEFOLDER
+(
+  FOLDERNAME          VARCHAR2(30)              NOT NULL,
+  MEMBERID            INTEGER                   NOT NULL,
+  FOLDERORDER         INTEGER                   NOT NULL,
+  FOLDERCREATIONDATE  TIMESTAMP(6)              NOT NULL,
+  FOLDERMODIFIEDDATE  TIMESTAMP(6)              NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMPOST
+(
+  POSTID              INTEGER                   NOT NULL,
+  PARENTPOSTID        INTEGER                   NOT NULL,
+  FORUMID             INTEGER                   NOT NULL,
+  THREADID            INTEGER                   NOT NULL,
+  MEMBERID            INTEGER                   NOT NULL,
+  MEMBERNAME          VARCHAR2(30)              NOT NULL,
+  LASTEDITMEMBERNAME  VARCHAR2(30),
+  POSTTOPIC           VARCHAR2(250)             NOT NULL,
+  POSTBODY            LONG                      NOT NULL,
+  POSTCREATIONDATE    TIMESTAMP(6)              NOT NULL,
+  POSTLASTEDITDATE    TIMESTAMP(6)              NOT NULL,
+  POSTCREATIONIP      VARCHAR2(20)              NOT NULL,
+  POSTLASTEDITIP      VARCHAR2(20),
+  POSTEDITCOUNT       INTEGER                   NOT NULL,
+  POSTFORMATOPTION    INTEGER                   NOT NULL,
+  POSTOPTION          INTEGER                   NOT NULL,
+  POSTSTATUS          INTEGER                   NOT NULL,
+  POSTICON            VARCHAR2(10),
+  POSTATTACHCOUNT     INTEGER                   NOT NULL,
+  FORMFIELDS          VARCHAR2(256),
+  REFERENCEPOSTID     INTEGER                   NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMRANK
+(
+  RANKID        INTEGER                         NOT NULL,
+  RANKMINPOSTS  INTEGER                         NOT NULL,
+  RANKLEVEL     INTEGER                         NOT NULL,
+  RANKTITLE     VARCHAR2(250)                   NOT NULL,
+  RANKIMAGE     VARCHAR2(250),
+  RANKTYPE      INTEGER                         NOT NULL,
+  RANKOPTION    INTEGER                         NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMTHREAD
+(
+  THREADID              INTEGER                 NOT NULL,
+  FORUMID               INTEGER                 NOT NULL,
+  MEMBERNAME            VARCHAR2(30)            NOT NULL,
+  LASTPOSTMEMBERNAME    VARCHAR2(30)            NOT NULL,
+  THREADTOPIC           VARCHAR2(250)           NOT NULL,
+  THREADBODY            LONG                    NOT NULL,
+  THREADVOTECOUNT       INTEGER                 NOT NULL,
+  THREADVOTETOTALSTARS  INTEGER                 NOT NULL,
+  THREADCREATIONDATE    TIMESTAMP(6)            NOT NULL,
+  THREADLASTPOSTDATE    TIMESTAMP(6)            NOT NULL,
+  THREADTYPE            INTEGER                 NOT NULL,
+  THREADOPTION          INTEGER                 NOT NULL,
+  THREADSTATUS          INTEGER                 NOT NULL,
+  THREADHASPOLL         INTEGER                 NOT NULL,
+  THREADVIEWCOUNT       INTEGER                 NOT NULL,
+  THREADREPLYCOUNT      INTEGER                 NOT NULL,
+  THREADICON            VARCHAR2(10),
+  THREADDURATION        INTEGER                 NOT NULL,
+  REFERENCETHREADID     INTEGER                 NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE TABLE MVNFORUMWATCH
+(
+  WATCHID            INTEGER                    NOT NULL,
+  MEMBERID           INTEGER                    NOT NULL,
+  CATEGORYID         INTEGER                    NOT NULL,
+  FORUMID            INTEGER                    NOT NULL,
+  THREADID           INTEGER                    NOT NULL,
+  WATCHTYPE          INTEGER                    NOT NULL,
+  WATCHOPTION        INTEGER                    NOT NULL,
+  WATCHSTATUS        INTEGER                    NOT NULL,
+  WATCHCREATIONDATE  TIMESTAMP(6)               NOT NULL,
+  WATCHLASTSENTDATE  TIMESTAMP(6)               NOT NULL,
+  WATCHENDDATE       TIMESTAMP(6)               NOT NULL
+)
+TABLESPACE USERS
+PCTUSED    0
+PCTFREE    10
+INITRANS   1
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+LOGGING 
+NOCACHE
+NOPARALLEL;
+
+
+CREATE INDEX ATTACHMENT_MEMBERID_IDX ON MVNFORUMATTACHMENT
+(MEMBERID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX ATTACHMENT_POSTID_IDX ON MVNFORUMATTACHMENT
+(POSTID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX FAVORTHREAD_1_IDX ON MVNFORUMFAVORITETHREAD
+(MEMBERID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX FAVORTHREAD_2_IDX ON MVNFORUMFAVORITETHREAD
+(THREADID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX INDEX_17 ON MVNFORUMGROUPFORUM
+(GROUPID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX INDEX_18 ON MVNFORUMGROUPFORUM
+(FORUMID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX INDEX_19 ON MVNFORUMGROUPPERMISSION
+(GROUPID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX INDEX_2 ON MVNFORUMFORUM
+(CATEGORYID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX INDEX_20 ON MVNFORUMMEMBERGROUP
+(MEMBERID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX INDEX_21 ON MVNFORUMMEMBERGROUP
+(GROUPID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX INDEX_22 ON MVNFORUMMEMBERPERMISSION
+(MEMBERID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX INDEX_32 ON MVNFORUMMESSAGEFOLDER
+(MEMBERID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX INDEX_37 ON MVNFORUMPOST
+(PARENTPOSTID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX INDEX_4 ON MVNFORUMTHREAD
+(FORUMID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX INDEX_7 ON MVNFORUMPOST
+(FORUMID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX INDEX_8 ON MVNFORUMPOST
+(THREADID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX INDEX_9 ON MVNFORUMPOST
+(MEMBERID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX MEMBERFORUM_1_IDX ON MVNFORUMMEMBERFORUM
+(MEMBERID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX MEMBERFORUM_2_IDX ON MVNFORUMMEMBERFORUM
+(FORUMID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX WATCH_CATEGORYID_IDX ON MVNFORUMWATCH
+(CATEGORYID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX WATCH_FORUMID_IDX ON MVNFORUMWATCH
+(FORUMID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX WATCH_MEMBERID_IDX ON MVNFORUMWATCH
+(MEMBERID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE INDEX WATCH_THREADID_IDX ON MVNFORUMWATCH
+(THREADID)
+LOGGING
+TABLESPACE USERS
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          64K
+            MINEXTENTS       1
+            MAXEXTENTS       2147483645
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+           )
+NOPARALLEL;
+
+
+CREATE OR REPLACE TRIGGER MVNFORUMATTACH_TRIG_AUTOINC
+BEFORE INSERT ON MVNFORUMATTACHMENT
+FOR EACH ROW
+begin
+  if (:new.AttachID is null) then 
+    select mvnforumAttachment_seq.nextval into :new.AttachID from dual;
+  end if;
+end;
+/
+SHOW ERRORS;
+
+
+
+CREATE OR REPLACE TRIGGER MVNFORUMCATEGORY_TRIG_AUTOINC
+BEFORE INSERT ON MVNFORUMCATEGORY
+FOR EACH ROW
+begin
+  if (:new.CategoryID is null) then 
+    select mvnforumCategory_seq.nextval into :new.CategoryID from dual;
+  end if;
+end;
+/
+SHOW ERRORS;
+
+
+
+CREATE OR REPLACE TRIGGER MVNFORUMFORUM_TRIG_AUTOINC
+BEFORE INSERT ON MVNFORUMFORUM
+FOR EACH ROW
+begin
+  if (:new.ForumID is null) then 
+    select mvnforumForum_seq.nextval into :new.ForumID from dual;
+  end if;
+end;
+/
+SHOW ERRORS;
+
+
+
+CREATE OR REPLACE TRIGGER MVNFORUMGROUPS_TRIG_AUTOINC
+BEFORE INSERT ON MVNFORUMGROUPS
+FOR EACH ROW
+begin
+  if (:new.GroupID is null) then 
+    select mvnforumGroups_seq.nextval into :new.GroupID from dual;
+  end if;
+end;
+/
+SHOW ERRORS;
+
+
+
+CREATE OR REPLACE TRIGGER MVNFORUMMEMBER_TRIG_AUTOINC
+BEFORE INSERT ON MVNFORUMMEMBER
+FOR EACH ROW
+begin
+  if (:new.MemberID is null) then 
+    select mvnforumMember_seq.nextval into :new.MemberID from dual;
+  end if;
+end;
+/
+SHOW ERRORS;
+
+
+
+CREATE OR REPLACE TRIGGER MVNFORUMPOST_TRIG_AUTOINC
+BEFORE INSERT ON MVNFORUMPOST
+FOR EACH ROW
+begin
+  if (:new.PostID is null) then 
+    select mvnforumPost_seq.nextval into :new.PostID from dual;
+  end if;
+end;
+/
+SHOW ERRORS;
+
+
+
+CREATE OR REPLACE TRIGGER MVNFORUMRANK_TRIG_AUTOINC
+BEFORE INSERT ON MVNFORUMRANK
+FOR EACH ROW
+begin
+  if (:new.RankID is null) then 
+    select mvnforumRank_seq.nextval into :new.RankID from dual;
+  end if;
+end;
+/
+SHOW ERRORS;
+
+
+
+CREATE OR REPLACE TRIGGER MVNFORUMTHREAD_TRIG_AUTOINC
+BEFORE INSERT ON MVNFORUMTHREAD
+FOR EACH ROW
+begin
+  if (:new.ThreadID is null) then 
+    select mvnforumThread_seq.nextval into :new.ThreadID from dual;
+  end if;
+end;
+/
+SHOW ERRORS;
+
+
+
+CREATE OR REPLACE TRIGGER MVNFORUMWATCH_TRIG_AUTOINC
+BEFORE INSERT ON MVNFORUMWATCH
+FOR EACH ROW
+begin
+  if (:new.WatchID is null) then 
+    select mvnforumWatch_seq.nextval into :new.WatchID from dual;
+  end if;
+end;
+/
+SHOW ERRORS;
+
+
+
+ALTER TABLE MVNFORUMATTACHMENT ADD (
+  PRIMARY KEY (ATTACHID)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMCATEGORY ADD (
+  PRIMARY KEY (CATEGORYID)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+ALTER TABLE MVNFORUMCATEGORY ADD (
+  UNIQUE (CATEGORYNAME)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMFAVORITETHREAD ADD (
+  PRIMARY KEY (MEMBERID, THREADID)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMFORUM ADD (
+  PRIMARY KEY (FORUMID)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+ALTER TABLE MVNFORUMFORUM ADD (
+  UNIQUE (FORUMNAME, CATEGORYID)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMGROUPFORUM ADD (
+  PRIMARY KEY (GROUPID, FORUMID, PERMISSION)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMGROUPPERMISSION ADD (
+  PRIMARY KEY (GROUPID, PERMISSION)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMGROUPS ADD (
+  PRIMARY KEY (GROUPID)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+ALTER TABLE MVNFORUMGROUPS ADD (
+  UNIQUE (GROUPNAME)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMMEMBER ADD (
+  PRIMARY KEY (MEMBERID)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+ALTER TABLE MVNFORUMMEMBER ADD (
+  UNIQUE (MEMBEREMAIL)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+ALTER TABLE MVNFORUMMEMBER ADD (
+  UNIQUE (MEMBERNAME)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMMEMBERFORUM ADD (
+  PRIMARY KEY (MEMBERID, FORUMID, PERMISSION)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMMEMBERGROUP ADD (
+  PRIMARY KEY (GROUPID, MEMBERID)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMMEMBERPERMISSION ADD (
+  PRIMARY KEY (MEMBERID, PERMISSION)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMMESSAGEFOLDER ADD (
+  PRIMARY KEY (FOLDERNAME, MEMBERID)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMPOST ADD (
+  PRIMARY KEY (POSTID)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMRANK ADD (
+  PRIMARY KEY (RANKID)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+ALTER TABLE MVNFORUMRANK ADD (
+  UNIQUE (RANKMINPOSTS)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+ALTER TABLE MVNFORUMRANK ADD (
+  UNIQUE (RANKTITLE)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMTHREAD ADD (
+  PRIMARY KEY (THREADID)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+ALTER TABLE MVNFORUMWATCH ADD (
+  PRIMARY KEY (WATCHID)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+ALTER TABLE MVNFORUMWATCH ADD (
+  UNIQUE (MEMBERID, CATEGORYID, FORUMID, THREADID)
+    USING INDEX 
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                MINEXTENTS       1
+                MAXEXTENTS       2147483645
+                PCTINCREASE      0
+               ));
+
+
+

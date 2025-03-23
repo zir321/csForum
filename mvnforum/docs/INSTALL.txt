@@ -1,0 +1,162 @@
+//////////////////////////////////////////////////////////////////////////////////
+//      csForum Rel. 1.1  -  08 November 2004
+//////////////////////////////////////////////////////////////////////////////////
+
+
+INSTALLATION GUIDE
+---------------------------------------------------
+
+1. Overview
+---------------------------------------------------
+
+NOTE: This installation guide is for the csForum Rel. 1.1
+
+To install csForum just follow the below steps:
+NOTE: This release supports Oracle 9i
+
+
+2. System requirements
+---------------------------------------------------
+- Any App Server SUPPORTS Jsp 1.2 and Servlet 2.3 (csForum WILL NOT
+    run on Jsp 1.1/Servlet 2.2 Container such as Tomcat 3/ Jrun 3)
+
+- JDK 1.3 or later
+
+3. Application Server Setup
+---------------------------------------------------
+NOTE: If you use JRun 4 and have problem with log4j, please remove log4j.jar from WEB-INF/lib
+
+NOTE: Your App Server SHOULD NOT be installed on a folder which contains space
+      such as "D:\Program Files"
+
+- Unzip the distribute zip file into a folder
+
+- Create the context csforum in your app server. In Tomcat, just create a dir
+  csforum in the tomcat/webapps. 
+
+- Create a home folder for csForum, which MUST NOT be accessible from
+  the web (This folder could be in your WEB-INF folder, such as WEB-INF/csForumHome)
+  This csForumHome folder IS VERY IMPORTANT, it is used to store the uploaded
+  attachment and the lucene search index. csForum WILL NOT run if you
+  did not configure it properly
+
+- In the extracted folder, find the dir webapp/WEB-INF/classes,
+  there are the files mvncore.xml, mvnforum.xml and log4j.properties, open them in a text editor and change
+  the config parameters to appropriate values (the short guide in these files
+  will help you config).
+  NOTE: Set database parameters to the correct values in the step 4 below
+        The information for database configuration is in the comment header
+        of the sql script.
+  NOTE: Currently you HAVE TO restart your App Server if you make changes
+        to properties or xml files (if not, your new config cannot take effect)
+
+- Importent configurations are:
+    mvnforum.xml:
+        <mvnforum_home>[tomcat_home]\webapps\csforum\WEB-INF\csForumHome</mvnforum_home>
+        <webmaster_email>[webmaster]@o2.com</webmaster_email>
+
+    mvncore.xml:
+        <driver_class_name>oracle.jdbc.driver.OracleDriver</driver_class_name>
+        <database_url>jdbc:oracle:thin:@demuc1dv07:1521:VDC1DV07</database_url>
+        <database_user>forum_production</database_user>
+        <database_password>forum_production</database_password>
+
+        <mailoptions>
+            <mail_server>mailhost.viaginterkom.de</mail_server>
+            <default_mail_from>[Sender]@o2.com</default_mail_from>
+            <username/>
+            <password/>
+            <port>25</port>
+        </mailoptions>
+
+        <paramoptions>
+            <context_path>/csforum</context_path>
+            <server_path>http://[yourserver]</server_path>
+        </paramoptions>
+
+    log4j.properties:
+        log4j.appender.A2.File=[tomcat_home]/webapps/csforum/WEB-INF/csForumHome/log/csForumLog.txt
+                         
+
+- Copy the content of webapp dir in the extracted folder to the context dir
+  that you have created above.
+
+- If you dont need some language support, just delete the folder for that language
+
+
+- If you would like to change the default language of csForum, just copy and
+  overwrite the content of your preferred locale to this folder webapp/mvnplugin/mvnforum/user
+  Ex: to change the default language from German to English (locale is en), just copy
+  all files from webapp/mvnplugin/mvnforum/user/en to webapp/mvnplugin/mvnforum/user
+
+
+4. Database Setup
+---------------------------------------------------
+
+NOTE: Before running the script, we highly recommemd that you back up all your data.
+
+NOTE: There are notes/guides/database configuration for specific database in the header of specific
+      sql script file (sql/mvnForum_oracle9.sql). You are highly recommended
+      to read all the notes carefully, because it may help you avoid wasted time and
+      possible database-specific problems
+
+The below database setup is for NEW INSTALLATION ONLY:
+
+- In the extracted folder, find the file sql/mvnForum_oracle9.sql
+  (<database> is the database you would like to setup)
+
+- Create a database and confirm the correct database params that have been set
+  in the step 3 above
+
+- Run the sql script. Please see your database document for detail on how to run a sql script
+
+- In the extracted folder, find the file sql/migrate/csForum_1.0_1.1_oracle9.sql 
+
+- Run the sql script to migrate to csforum Rel 1.1
+
+The below database setup is for COPY an existing Database INSTALLATION ONLY:
+
+- Export the whole Schema with Data forum_production Password: forum_production from VDC1DV07.DE.PRI.O2.COM
+  and import it to the new database Schema or use the following database scripts to import the csForum:
+
+  1. sql/export/csForum_sequences.sql
+  2. sql/export/csForum_table_script.sql
+  3. sql/export/csForum_table_data.sql
+
+  
+- Copy existing Attachments from /mvnForumHome/attachment/ folder to new /mvnForumHome/attachment/ folder
+
+- Copy existing Lucene Search Index from /mvnForumHome/search/ folder to new /mvnForumHome/search/ folder
+
+
+
+5. Setup Admin tool
+---------------------------------------------------
+There are 2 links by default:
+If you install in a context other than ROOT context, the url looks like this:
+http://www.[yourserver].com/csforum/mvnforum/index : home for csForum
+http://www.[yourserver].com/csforum/mvnforumadmin/index : Admin Zone
+
+- Go to the Admin Zone and enter username = admin and password = admin
+
+- If Login successfully, click a Test System Configuration to check the config
+  (If you deploy on a Linux/Unix box, Image Processing might not been supported)
+
+- The index page you see when you login also give you other info, including
+  database and system info
+
+- Change the password and edit your profile by clicking Forum Index -> MyProfile
+
+- Click Forum Management to create categories/forums for your community
+
+- You can create new users and set permissions for these new users
+
+- Please spend time to read the csForum's documentation 
+  at  http://www.[yourserver].com/csforum/mvnforum/helpadmin or
+  or  http://www.[yourserver].com/csforum/mvnforum/helpuser
+  
+
+
+
+
+

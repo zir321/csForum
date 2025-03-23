@@ -1,0 +1,1 @@
+[${csForum}] - Mail update from ${lastSent} to ${now}
