@@ -76,8 +76,6 @@ public final class ImageUtil {
 
         OutputStream outputStream = null;
         try {
-            //JPEGImageDecoder decoder = JPEGCodec.createJPEGDecoder(inputStream);
-            //BufferedImage srcImage = decoder.decodeAsBufferedImage();
             byte[] srcByte = FileUtil.getBytes(inputStream);
             ImageIcon imageIcon = new ImageIcon(srcByte);
             Image srcImage = imageIcon.getImage();
@@ -123,8 +121,6 @@ public final class ImageUtil {
 
             // write it to disk
             outputStream = new FileOutputStream(thumbnailFile);
-//            JPEGImageEncoder encoder = JPEGCodec.createJPEGEncoder(outputStream);
-//            encoder.encode(bufferedImage);
             File file = new File("image.jpg");
             bufferedImage = ImageIO.read(inputStream); // No need for a decoder
         } catch (IOException e) {
@@ -179,8 +175,6 @@ public final class ImageUtil {
     public static Image getFitSizeImage(InputStream inputStream, int fitWidth, int fitHeight)
         throws IOException {
         try {
-//            JPEGImageDecoder decoder = JPEGCodec.createJPEGDecoder(inputStream);
-//            BufferedImage srcImage = decoder.decodeAsBufferedImage();
             File file = new File("image.jpg");
             BufferedImage srcImage = ImageIO.read(inputStream); // No need for a decoder
 
@@ -227,8 +221,6 @@ public final class ImageUtil {
 
             // write it to disk
             // 12% cpu
-//            JPEGImageEncoder encoder = JPEGCodec.createJPEGEncoder(outputStream);
-//            encoder.encode(bufferedImage);
             File file = new File("image.jpg");
             bufferedImage = ImageIO.read(file); // No need for a decoder
         } finally {
